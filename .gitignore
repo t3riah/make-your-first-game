@@ -1,0 +1,19 @@
+# Build artifacts
+*.o
+*.map
+*.s
+!chr.s
+!lib/*.s
+!lib/*.sinc
+*.lst
+*.nes.map
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+nes-venv/
+
+# OS
+.DS_Store
+Thumbs.db
