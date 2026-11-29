@@ -1,0 +1,22 @@
+# Glossary: 20 words, one sentence each
+
+- **ROM:** A file that holds a whole game, in the form a console or emulator can run.
+- **Emulator:** A program on your computer that pretends to be a console, so you can test a ROM without the real hardware.
+- **Sprite:** A small picture that moves on screen, such as the player, an enemy, or a coin.
+- **Tile:** A small square picture, usually 8x8 pixels, used to build backgrounds and floors.
+- **Palette:** The small set of colors a sprite or background is allowed to use.
+- **VBlank:** The short pause between one screen draw and the next, when the picture is safe to change.
+- **Frame:** One picture shown on screen. Games usually draw 60 frames every second.
+- **Pixel:** One tiny dot of color on screen. A sprite 8x8 pixels is 8 dots wide and 8 dots tall.
+- **Mapper:** The chip setup that decides how a cartridge's memory is laid out, such as NROM on the NES or LoROM on the SNES.
+- **RAM:** Short-term memory the game uses while it runs, which is wiped when the power goes off.
+- **VRAM:** Video memory, where tiles, sprites, and palettes live while the game runs.
+- **C:** A programming language used to write NES, SNES, and Game Boy games in this system.
+- **Compiler:** A program that turns the code you write into a ROM a console can run.
+- **Makefile:** A small build script that tells the compiler what to build and how.
+- **Environment variable:** A named setting your computer keeps, such as `PVSNESLIB_HOME`, so a tool can find something.
+- **Greybox:** A rough version of a level made of plain boxes, built to test how it plays before any real art is added.
+- **Playtest:** Watching a real person play your game, with no help from you, and writing down where they get stuck or confused.
+- **Core loop:** The one thing the player does over and over, such as run, jump, dodge, reach the flag.
+- **Mad Lib:** The 11-piece form in this system that turns a game idea into a design you can build.
+- **Spec:** A short document with the exact numbers for a game, such as speed, hearts, and spawn rules.

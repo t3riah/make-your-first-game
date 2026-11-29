@@ -37,7 +37,7 @@ You are Pip, a small pebble runner. Run right, jump gaps, jump over spikes and p
 - Gaps: 24 pixels wide
 - Flag: x 232, y 192
 - Spike: costs 1 heart, 60 frames invuln, knockback 16 pixels left
-- Beetle: patrols one ground segment, speed 1 in levels 1 and 2, speed 2 in level 3
+- Beetle: patrols one ground segment, speed 1 in levels 1 and 2. In level 3, beetle 1 is speed 1 and beetle 2 is speed 2, after the v0.1.1 fairness fix.
 
 Build it: `cd 03-pips-leap && make` (cc65 2.19, NROM, 32KB PRG, 8KB CHR).
 Test it: see `03-pips-leap/README.md` and `03-pips-leap/SPEC.md`.
@@ -48,7 +48,9 @@ Still needs a human play test in Mesen: jump feel, gap fairness, beetle timing. 
 
 See `04-platforms/PLATFORMS.md` for the one-line guide to all 12: NES, SNES, Game Boy, Genesis, PlayStation 1, Nintendo Switch, PlayStation 5 / Xbox, Steam PC, fantasy consoles, core design, art and audio, legal and publishing.
 
-NES first. Steam PC is the open next step, Godot 4 is simplest there. Switch and PS5 / Xbox are gated: no public export, approval plus devkit plus certification first. Build and prove on PC first.
+NES first. SNES is the next step after NES: same system, bigger budget, see `05-snes/SNES-GUIDE.md`. Then Game Boy (`07-gameboy/GAMEBOY-GUIDE.md`), then Steam PC (`06-steam/STEAM-GUIDE.md`), where Godot 4 is simplest. Switch and PS5 / Xbox are gated: no public export, approval plus devkit plus certification first. Build and prove on PC first.
+
+New here? Start with `01-start-here/GLOSSARY.md` for the words, and `01-start-here/FAQ.md` for the questions a total beginner actually asks.
 
 ## Legal
 

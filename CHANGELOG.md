@@ -3,6 +3,28 @@
 All notable changes to this project will be documented in this file.
 The format is based on Keep a Changelog, and this project adheres to Semantic Versioning.
 
+## [0.2.0] - 2026-11-29
+
+### Added
+- SNES is the next platform after NES, and the reason is in the changelog, not just in the guide: it is the closest step up, same Mad Lib, same spec, same templates, only the tool and the limits change. Steam is later, because it is a bigger jump to a different engine.
+- `05-snes/SNES-GUIDE.md`: total-beginner guide, teaches as you go, plain words. Tool is PVSnesLib in C, no assembly needed to start. Setup for Windows, Mac, and Linux, verified live on the official PVSnesLib pages. Authentic limits in one checklist: 65816 up to 3.58 MHz, 128KB WRAM, 64KB VRAM, 256x224, Mode 1 most common, 256 colors from 32,768, 128 sprites, 32 per scanline, 34 8x8 tiles per line. Beginner traps: no framebuffer, no video memory writes outside VBlank, test on bsnes or Mesen, not old inaccurate emulators.
+- `05-snes/SNES-ONE-PAGE-TEMPLATE.md`: the same 11-piece Mad Lib, adapted to SNES, with exact numbers to fill in, and a worked Run and Jump example using SNES numbers.
+- `05-snes/SNES-SPEC-TEMPLATE.md`: the NES spec template, adapted for the SNES, with player, tiles, palettes, and cartridge type sections rewritten for LoROM/HiROM and 15 colors per sprite.
+- `05-snes/SNES-STARTER.md`: how to copy PVSnesLib hello_world, set PVSNESLIB_HOME, run make, and get a .sfc.
+- `06-steam/STEAM-GUIDE.md`: Godot 4 plus the Godot Game Template, Steam Direct $100, Coming Soon page at least 2 weeks, review 1 to 5 days, 21-day wait, GodotSteam for achievements. One-page template adapted for Steam.
+- `07-gameboy/GAMEBOY-GUIDE.md`: GBDK-2020 in C, limits 160x144, 40 sprites, 10 per line, 4 shades on the original Game Boy, 56 colors on the Game Boy Color. Trap: video memory outside VBlank, and do not follow pre-2020 tutorials.
+- `01-start-here/GLOSSARY.md`: 20 terms, one sentence each, plain definitions for ROM, mapper, sprite, tile, palette, VBlank, emulator, frame, and more.
+- `01-start-here/FAQ.md`: 10 questions a total beginner actually asks, with short answers.
+- `01-start-here/WALKTHROUGH.md` now names SNES as the next step after NES, and says the Mesen play test for Pip's Leap Level 3 is still owed.
+
+### Fixed
+- Root README corrected the Pip's Leap beetle speeds: in level 3, beetle 1 is speed 1 and beetle 2 is speed 2, after the v0.1.1 fairness fix. The old line said speed 2 in level 3 for both beetles.
+
+### Still unproven
+- No SNES ROM was built or tested here. The setup steps, links, and limits were checked live on the official PVSnesLib pages and the Breakout tutorial, but the Hello World build was not run on this machine. The exact unproven step is: download the PVSnesLib release, set PVSNESLIB_HOME, run make in snes-examples/hello_world, and open the .sfc in bsnes or Mesen.
+- No Game Boy ROM was built or tested here, and no Steam game was built, submitted, or published here. The exact unproven steps are written in each guide.
+- The Mesen play test for Pip's Leap Level 3 is still owed. A bot cleared all 3 levels in v0.1.1, but no human has played it for feel yet. Pip's Leap Level 3 and its physics were not changed in v0.2.0.
+
 ## [0.1.1] - 2026-11-29
 
 ### Fixed

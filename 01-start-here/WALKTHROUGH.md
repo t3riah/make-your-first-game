@@ -8,8 +8,11 @@ Play Pip's Leap first. It is the proof. Run, jump, dodge, reach the flag. Three 
 
 ## Step 1: Pick a platform
 Start with NES. It is the smallest real set of limits, and the fastest to a working ROM.
+The next step after NES is SNES. It is the closest step up: same Mad Lib, same spec, same templates, only the tool and the limits change. See `05-snes/SNES-GUIDE.md`. After SNES, try Game Boy (`07-gameboy/GAMEBOY-GUIDE.md`), then Steam PC (`06-steam/STEAM-GUIDE.md`), which is a bigger jump to a different engine.
 Later platforms plug into the same steps, only the tool, limits, and ship step change:
 NES, SNES, Game Boy, Genesis, PlayStation 1, Steam PC, fantasy consoles, then gated consoles (Switch, PlayStation 5, Xbox) only after you have a playable PC build.
+
+New here? Start with `GLOSSARY.md` for the words, and `FAQ.md` for the questions a total beginner actually asks. You do not need to know any of this before you start. The guides teach as you go.
 
 For each platform, read its limits up front. Do not discover them after you draw art that breaks them.
 
@@ -44,6 +47,8 @@ Do not start blank. Copy the working template, then change the nouns.
 Build the smallest playable loop first. Greybox it. Playtest with strangers who get no explanation.
 Use the Fun Check: 41 checks, watch silently, log deaths, time, and quit spots.
 Cut to the Won't-have list before you add polish.
+
+Still owed: the Mesen play test for Pip's Leap Level 3. A bot cleared all 3 levels in v0.1.1, but no human has played it for feel yet. The new spike at x 24 sits 8 pixels from the Level 3 start, so a human should check whether the opening feels fair or too sudden. Do not change Level 3 or its physics until that play test is done.
 
 ## Step 7: Ship
 NES: a .nes ROM for emulators, tested in Mesen.
