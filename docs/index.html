@@ -1,0 +1,1034 @@
+<!-- Make Your First Game, interactive edition, exported from artifact make-your-first-game-3. Browser recreation of Pip's Leap, not the real NES ROM, which is in 03-pips-leap/game.nes. -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Make Your First Game — Interactive Edition</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400&family=Press+Start+2P&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet" />
+<style>
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+  *{box-sizing:border-box}
+  :root{
+    --bg:#eef5fb; --bg2:#dcecf8; --surface:#fff; --surface2:#f4f9fd;
+    --ink:#1b2a3a; --ink-soft:#49637c; --line:#1b2a3a;
+    --sky:#2476c9; --sky-soft:#d6ebfd; --grass:#2b9348; --grass-soft:#d9f2df;
+    --sun:#f2a81d; --sun-soft:#fdf0cd; --berry:#d54468; --berry-soft:#fbe1e9;
+    --grape:#6757c9; --grape-soft:#e5e0fb; --code-bg:#13202f; --code-ink:#dcebf7;
+    --shadow:5px 5px 0 rgba(27,42,58,.92); --shadow-sm:3px 3px 0 rgba(27,42,58,.92);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0c1622; --bg2:#101f31; --surface:#172737; --surface2:#1b2e42;
+      --ink:#eaf3fa; --ink-soft:#a8bfd2; --line:#060b12;
+      --sky:#62abed; --sky-soft:#1d3850; --grass:#53c672; --grass-soft:#1d3d2a;
+      --sun:#f7b733; --sun-soft:#42340f; --berry:#f07699; --berry-soft:#47222f;
+      --grape:#a99af2; --grape-soft:#2d2650; --code-bg:#08111c; --code-ink:#dcebf7;
+      --shadow:5px 5px 0 rgba(0,0,0,.85); --shadow-sm:3px 3px 0 rgba(0,0,0,.85);
+    }
+  }
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Nunito",system-ui,sans-serif;font-size:1.05rem;line-height:1.6}
+  h1,h2,h3,h4{font-family:"Baloo 2","Nunito",sans-serif;line-height:1.12;margin:0}
+  p{margin:0 0 1rem}
+  a{color:var(--sky);font-weight:800}
+  .wrap{max-width:64rem;margin:0 auto;padding:0 1.1rem}
+  .px{font-family:"Press Start 2P",monospace}
+  .mono{font-family:"JetBrains Mono",monospace}
+
+  /* Hero */
+  .hero{padding:2.4rem 0 0}
+  .hero h1{font-size:clamp(2.5rem,7vw,4.3rem);font-weight:800;letter-spacing:-.01em;margin:.4rem 0 .7rem}
+  .hero h1 .hl{color:var(--grass)}
+  .kicker{display:inline-block;background:var(--ink);color:var(--bg);font-family:"Press Start 2P",monospace;font-size:.62rem;padding:.6rem .7rem .5rem;border-radius:8px}
+  .lede{font-size:clamp(1.12rem,2.6vw,1.32rem);color:var(--ink-soft);max-width:46rem}
+  .lede strong{color:var(--ink)}
+  .how{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin:1.6rem 0 2.4rem}
+  @media(max-width:680px){.how{grid-template-columns:1fr}}
+  .how-step{background:var(--surface);border:3px solid var(--line);border-radius:14px;box-shadow:var(--shadow-sm);padding:1rem 1.1rem}
+  .how-step b{font-family:"Baloo 2",sans-serif;font-size:1.15rem;display:block}
+  .how-step span{color:var(--ink-soft);font-size:.97rem}
+  .how-step .n{font-family:"Press Start 2P",monospace;font-size:.7rem;background:var(--sun);color:#1b2a3a;border:2.5px solid var(--line);border-radius:8px;display:inline-block;padding:.45rem .5rem .35rem;margin-bottom:.6rem}
+
+  /* Sticky nav */
+  .bar{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:3px solid var(--line);padding:.55rem 0}
+  .bar .wrap{display:flex;gap:.4rem;flex-wrap:wrap;align-items:center}
+  .bar a{color:var(--ink);text-decoration:none;font-weight:800;font-size:.92rem;padding:.5rem .7rem;border-radius:9px;min-height:2.25rem;display:inline-flex;align-items:center}
+  .bar a:hover,.bar a:focus-visible{background:var(--sky-soft)}
+  .bar .now{margin-left:auto;font-size:.85rem;font-weight:800;color:var(--ink-soft)}
+  .bar .now b{color:var(--ink)}
+
+  section{padding:2.8rem 0 .6rem}
+  .sec-head{display:flex;align-items:center;gap:.9rem;margin-bottom:.7rem;flex-wrap:wrap}
+  .sec-badge{font-family:"Press Start 2P",monospace;font-size:.62rem;background:var(--ink);color:var(--bg);padding:.55rem .6rem .45rem;border-radius:8px;white-space:nowrap}
+  .sec-head h2{font-size:clamp(1.75rem,4.5vw,2.35rem);font-weight:800}
+  .sec-intro{color:var(--ink-soft);max-width:47rem;font-size:1.07rem}
+  .sec-intro strong{color:var(--ink)}
+  .card{background:var(--surface);border:3px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:1.3rem 1.4rem;margin:1.2rem 0}
+  .card.flat{box-shadow:var(--shadow-sm)}
+
+  /* Platform picker */
+  .plat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.1rem;margin-top:1.2rem}
+  @media(max-width:680px){.plat-grid{grid-template-columns:1fr}}
+  .plat{text-align:left;width:100%;cursor:pointer;background:var(--surface);border:3px solid var(--line);border-radius:14px;box-shadow:var(--shadow-sm);padding:1.15rem 1.2rem;font:inherit;color:inherit;transition:transform .12s ease}
+  .plat:hover{transform:translate(-1px,-1px)}
+  .plat[aria-pressed="true"]{outline:4px solid var(--grass);outline-offset:2px;background:var(--surface2)}
+  .plat .top{display:flex;align-items:center;gap:.7rem;flex-wrap:wrap}
+  .plat h3{font-size:1.45rem}
+  .tag{font-weight:800;font-size:.78rem;padding:.22rem .6rem;border-radius:99px;border:2.5px solid var(--line)}
+  .tag.rec{background:var(--grass-soft)} .tag.next{background:var(--sun-soft)} .tag.small{background:var(--berry-soft)} .tag.big{background:var(--grape-soft)}
+  .plat p{color:var(--ink-soft);font-size:.97rem;margin:.55rem 0 .7rem}
+  .plat dl{display:grid;grid-template-columns:auto 1fr;gap:.15rem .8rem;margin:0;font-size:.92rem}
+  .plat dt{font-weight:800} .plat dd{margin:0;color:var(--ink-soft)}
+  .plat .pick{margin-top:.8rem;font-weight:800;color:var(--sky)}
+  .plat[aria-pressed="true"] .pick{color:var(--grass)}
+
+  /* Game */
+  .game-shell{background:var(--code-bg);border:3px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:1rem;margin-top:1.2rem}
+  .game-hud{display:flex;gap:1.2rem;flex-wrap:wrap;color:var(--code-ink);font-family:"JetBrains Mono",monospace;font-size:.9rem;padding:.2rem .2rem .7rem;align-items:center}
+  .game-hud .hearts{color:#ff7d9c;letter-spacing:.15em}
+  canvas#game{display:block;width:100%;height:auto;background:#79b5e0;border-radius:8px;image-rendering:pixelated;touch-action:none}
+  .game-btns{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.9rem}
+  .btn{cursor:pointer;font:inherit;font-weight:800;border:3px solid var(--line);border-radius:11px;box-shadow:var(--shadow-sm);padding:.55rem 1.1rem;background:var(--surface);color:var(--ink);min-height:2.75rem}
+  .btn.primary{background:var(--grass);color:#fff}
+  .btn.sun{background:var(--sun);color:#1b2a3a}
+  .btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 rgba(0,0,0,.8)}
+  .touch{display:none;gap:.6rem;margin-top:.8rem;justify-content:space-between}
+  @media(pointer:coarse){.touch{display:flex}}
+  .touch button{flex:1;font-size:1.25rem;padding:.7rem 0}
+  .game-note{color:var(--ink-soft);font-size:.95rem;margin-top:.9rem}
+  .game-msg{font-family:"JetBrains Mono",monospace;font-size:.9rem;color:var(--code-ink);min-height:1.4em;padding-top:.5rem}
+
+  /* Wizard */
+  .wiz-progress{height:.9rem;border:2.5px solid var(--line);border-radius:99px;background:var(--surface);overflow:hidden;margin:1rem 0 .4rem}
+  .wiz-fill{height:100%;width:0%;background:var(--grass);transition:width .35s ease}
+  .wiz-count{font-size:.88rem;font-weight:800;color:var(--ink-soft)}
+  .q-label{font-family:"Baloo 2",sans-serif;font-size:clamp(1.4rem,3.5vw,1.8rem);font-weight:800;margin:.6rem 0 .3rem}
+  .q-help{color:var(--ink-soft);margin-bottom:1rem}
+  .choices{display:grid;grid-template-columns:repeat(2,1fr);gap:.8rem}
+  @media(max-width:600px){.choices{grid-template-columns:1fr}}
+  .choice{cursor:pointer;text-align:left;font:inherit;color:inherit;background:var(--surface2);border:3px solid var(--line);border-radius:12px;padding:.9rem 1rem;min-height:3.25rem}
+  .choice b{display:block;font-family:"Baloo 2",sans-serif;font-size:1.08rem}
+  .choice span{color:var(--ink-soft);font-size:.92rem}
+  .choice[aria-pressed="true"]{outline:4px solid var(--sky);outline-offset:1px}
+  .wiz input[type="text"]{width:100%;font:inherit;font-size:1.15rem;padding:.75rem .9rem;border:3px solid var(--line);border-radius:11px;background:var(--surface2);color:var(--ink)}
+  .wiz-nav{display:flex;gap:.6rem;margin-top:1.3rem;flex-wrap:wrap}
+  .wiz-nav .spacer{flex:1}
+  .btn[disabled]{opacity:.45;cursor:not-allowed;transform:none}
+  .done-banner{background:var(--grass-soft);border:3px solid var(--line);border-radius:12px;padding:1rem 1.1rem;font-weight:700}
+
+  /* Spec */
+  .spec-head{display:flex;gap:.8rem;flex-wrap:wrap;align-items:baseline}
+  .spec-head h3{font-size:1.6rem}
+  table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:.97rem}
+  th,td{text-align:left;padding:.55rem .7rem;border-bottom:2px solid color-mix(in srgb,var(--ink-soft) 35%,transparent);vertical-align:top}
+  th{font-family:"Baloo 2",sans-serif;font-size:1rem}
+  td.num{font-family:"JetBrains Mono",monospace;font-weight:700;white-space:nowrap}
+  .table-scroll{overflow-x:auto}
+  @media(max-width:640px){
+    .table-scroll{overflow-x:visible}
+    .table-scroll table,.table-scroll tbody,.table-scroll tr,.table-scroll td{display:block;width:100%}
+    .table-scroll thead{display:none}
+    .table-scroll tr{padding:.55rem 0;border-bottom:2px solid color-mix(in srgb,var(--ink-soft) 35%,transparent)}
+    .table-scroll td{border-bottom:none;padding:.12rem 0}
+    .table-scroll td.num{white-space:normal}
+  }
+  pre.spec-md{background:var(--code-bg);color:var(--code-ink);border-radius:11px;padding:1rem 1.1rem;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:.86rem;line-height:1.55;white-space:pre-wrap;word-break:break-word}
+  .empty-note{border:3px dashed var(--berry);border-radius:12px;padding:1rem 1.1rem;background:var(--surface2)}
+  .empty-note p{margin:0}
+
+  /* Steps */
+  .steps{list-style:none;margin:1.2rem 0;padding:0;counter-reset:step}
+  .steps li{display:grid;grid-template-columns:3rem 1fr;gap:1rem;padding:1rem 0;border-bottom:2px dashed color-mix(in srgb,var(--ink-soft) 45%,transparent)}
+  .steps li:last-child{border-bottom:none}
+  .steps .sn{font-family:"Press Start 2P",monospace;font-size:.85rem;text-align:center;background:var(--sun);color:#1b2a3a;border:3px solid var(--line);border-radius:10px;padding:.6rem 0;height:fit-content}
+  .steps h3{font-size:1.18rem;margin-bottom:.2rem}
+  .steps p{color:var(--ink-soft);margin:0;font-size:.99rem}
+  .steps p strong{color:var(--ink)}
+  .steps code{font-family:"JetBrains Mono",monospace;background:var(--sky-soft);padding:.05rem .4rem;border-radius:6px;font-size:.88em}
+
+  /* Glossary + FAQ */
+  .gloss-tools{display:flex;gap:.6rem;flex-wrap:wrap;margin:1rem 0}
+  .gloss-tools input{flex:1 1 14rem;font:inherit;padding:.6rem .9rem;border:3px solid var(--line);border-radius:11px;background:var(--surface);color:var(--ink)}
+  .gloss{display:grid;grid-template-columns:repeat(2,1fr);gap:.9rem}
+  @media(max-width:680px){.gloss{grid-template-columns:1fr}}
+  .term{background:var(--surface);border:3px solid var(--line);border-radius:12px;box-shadow:var(--shadow-sm);padding:.95rem 1.05rem}
+  .term h3{font-size:1.08rem;margin-bottom:.2rem}
+  .term p{margin:0;color:var(--ink-soft);font-size:.95rem}
+  details{background:var(--surface);border:3px solid var(--line);border-radius:12px;box-shadow:var(--shadow-sm);margin:.7rem 0}
+  details summary{cursor:pointer;font-family:"Baloo 2",sans-serif;font-weight:700;font-size:1.08rem;padding:.85rem 1.1rem;min-height:2.75rem;display:flex;align-items:center}
+  details .body{padding:0 1.1rem 1rem;color:var(--ink-soft)}
+  details .body strong{color:var(--ink)}
+  footer{padding:2.6rem 0 3rem;color:var(--ink-soft);font-size:.95rem}
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  section{scroll-margin-top:4.2rem}
+  :focus-visible{outline:3px solid var(--sky);outline-offset:2px;border-radius:6px}
+  .skip{position:absolute;left:-9999px;top:0;background:var(--ink);color:var(--bg);padding:.6rem 1rem;z-index:99;font-weight:800}
+  .skip:focus{left:.5rem;top:.5rem}
+  .how-step{text-decoration:none;color:inherit;display:block}
+  .how-step:hover{transform:translate(-1px,-1px)}
+  .how-step .go{color:var(--sky);font-weight:800;font-size:.9rem;display:block;margin-top:.45rem}
+  /* Game extras */
+  .lvl-pills{display:flex;gap:.45rem;flex-wrap:wrap;align-items:center}
+  .lvl-pills .lp{cursor:pointer;font:inherit;font-weight:800;font-size:.85rem;border:2.5px solid var(--line);border-radius:99px;padding:.35rem .75rem;background:var(--surface);color:var(--ink);min-height:2.25rem}
+  .lvl-pills .lp[aria-pressed="true"]{background:var(--sun);color:#1b2a3a}
+  .game-tools{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.6rem;align-items:center}
+  .game-tools .btn{min-height:2.5rem;padding:.4rem .85rem;font-size:.92rem}
+  canvas#game:focus-visible{outline:4px solid var(--sun);outline-offset:3px}
+  .kbd{font-family:"JetBrains Mono",monospace;font-size:.82em;background:var(--surface2);border:2px solid var(--line);border-bottom-width:3px;border-radius:6px;padding:.05rem .4rem;white-space:nowrap}
+  /* Wizard extras */
+  .wiz-dots{display:flex;gap:.35rem;flex-wrap:wrap;margin:.7rem 0 .2rem}
+  .wiz-dots button{width:2.25rem;height:2.25rem;border-radius:50%;border:2.5px solid var(--line);background:var(--surface);font-weight:800;font-size:.82rem;cursor:pointer;color:var(--ink);padding:0}
+  .wiz-dots button.done{background:var(--grass);color:#fff}
+  .wiz-dots button.cur{background:var(--sun);color:#1b2a3a;box-shadow:0 0 0 3px var(--sun-soft)}
+  .wiz-tools{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.9rem}
+  .wiz-tools .btn{min-height:2.5rem;padding:.4rem .8rem;font-size:.9rem}
+  .review-list{margin:.8rem 0;padding:0;list-style:none}
+  .review-list li{display:flex;gap:.6rem;align-items:baseline;padding:.55rem 0;border-bottom:2px dashed color-mix(in srgb,var(--ink-soft) 40%,transparent);flex-wrap:wrap}
+  .review-list li b{min-width:8.5rem}
+  .review-list li span{color:var(--ink-soft);flex:1}
+  .review-list li button{cursor:pointer;font:inherit;font-weight:800;font-size:.85rem;border:2.5px solid var(--line);border-radius:8px;background:var(--surface2);color:var(--ink);padding:.25rem .6rem;min-height:2.25rem}
+  /* Spec extras */
+  .spec-meter{height:.85rem;border:2.5px solid var(--line);border-radius:99px;background:var(--surface);overflow:hidden;margin:.7rem 0}
+  .spec-meter>div{height:100%;background:var(--grass);transition:width .3s ease}
+  .missing{display:flex;gap:.45rem;flex-wrap:wrap;margin:.6rem 0}
+  .missing button{cursor:pointer;font:inherit;font-weight:800;font-size:.85rem;border:2.5px solid var(--line);border-radius:99px;background:var(--berry-soft);color:var(--ink);padding:.3rem .7rem;min-height:2.25rem}
+  .stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem;margin:.9rem 0}
+  @media(max-width:640px){.stat-row{grid-template-columns:1fr}}
+  .stat{background:var(--surface2);border:2.5px solid var(--line);border-radius:11px;padding:.7rem .85rem}
+  .stat b{display:block;font-family:"Baloo 2",sans-serif;font-size:1.05rem}
+  .stat span{color:var(--ink-soft);font-size:.9rem}
+  .steps .meta{display:inline-block;font-size:.8rem;font-weight:800;background:var(--sky-soft);border:2px solid var(--line);border-radius:99px;padding:.1rem .55rem;margin-left:.4rem;vertical-align:middle}
+  .bar a.active{background:var(--ink);color:var(--bg)}
+  mark{background:var(--sun-soft);color:inherit;padding:0 .1rem;border-radius:3px}
+  @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto} .plat,.wiz-fill,.how-step,.spec-meter>div{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="kicker">MAKE YOUR FIRST GAME</span>
+    <h1>Pick a platform.<br />Answer 11 questions.<br /><span class="hl">Get a game you can build.</span></h1>
+    <p class="lede">No files to dig through, no terminal to start. <strong>Choose where your game will live, play the example game right here, then answer 11 plain questions</strong> — and this page turns your answers into a spec with exact numbers: speeds, jump heights, gap widths, level sizes. That spec is the same one the guides in the <a href="https://github.com/t3riah/make-your-first-game">GitHub repo</a> build from.</p>
+    <div class="how">
+      <a class="how-step" href="#platform"><span class="n">STEP 1</span><b>Pick a platform</b><span>NES, SNES, Game Boy, or PC (Steam). Each one changes your tools and your limits.</span><span class="go">Choose below ↓</span></a>
+      <a class="how-step" href="#play"><span class="n">STEP 2</span><b>Play Pip's Leap</b><span>The finished example game, playable below. Everything in your spec is something you can see working in it.</span><span class="go">Play it ↓</span></a>
+      <a class="how-step" href="#builder"><span class="n">STEP 3</span><b>Answer 11 questions</b><span>Hero, world, enemy, feel. The page writes your spec — then gives you the exact build steps.</span><span class="go">Start the builder ↓</span></a>
+    </div>
+  </div>
+</header>
+
+<div class="bar" role="navigation" aria-label="Page sections">
+  <div class="wrap">
+    <a href="#platform">1 · Platform</a>
+    <a href="#play">2 · Play</a>
+    <a href="#builder">3 · Builder</a>
+    <a href="#spec">4 · Your spec</a>
+    <a href="#build">5 · Build steps</a>
+    <a href="#words">Words</a>
+    <a href="#faq">FAQ</a>
+    <span class="now" id="barNow">Platform: <b>NES</b> · <span id="barProg">Spec 0/11</span></span>
+  </div>
+</div>
+
+<main>
+<!-- ============ 1 PLATFORM ============ -->
+<section id="platform">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-badge">STEP 1</span><h2>Pick your platform</h2></div>
+    <p class="sec-intro">Start with <strong>NES</strong> if this is your first game — it's the path the example game and the full walkthrough use. SNES is the closest step up: same system, bigger limits. Your pick changes the numbers in your spec, so you can switch and watch them change.</p>
+    <div class="plat-grid" id="platGrid"></div>
+    <div class="card flat" id="platDetail" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- ============ 2 PLAY ============ -->
+<section id="play">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-badge">STEP 2</span><h2>Play Pip's Leap — right here</h2></div>
+    <p class="sec-intro">This is the example game the whole course is built around, recreated so it runs in this page: <strong>3 levels, 3 hearts, beetles that patrol, spikes, and gaps you have to jump.</strong> Level 3 is harder than Level 2 on purpose — its first spike sits right near the start, so jump early. Finish all three levels to win. Tip: tap a level pill to practise that level on its own.</p>
+    <div class="game-shell">
+      <div class="game-hud">
+        <span>LEVEL <b id="hudLevel">1 / 3</b></span>
+        <span class="hearts" id="hudHearts" aria-label="Hearts">♥♥♥</span>
+        <span id="hudState">Press Start</span>
+        <span id="hudTime">0:00</span>
+      </div>
+      <canvas id="game" width="768" height="432" tabindex="0" aria-label="Pip's Leap game. Click or tap here, then use arrow keys to move and Space to jump."></canvas>
+      <div class="game-msg" id="gameMsg" aria-live="polite">Arrow keys or A / D to run · Space, W, or ↑ to jump · P pauses · Reach the flag.</div>
+      <div class="game-btns">
+        <button class="btn primary" id="btnStart" type="button">▶ Start game</button>
+        <button class="btn" id="btnRestart" type="button">↺ Restart level</button>
+        <button class="btn" id="btnPause" type="button" aria-pressed="false">⏸ Pause</button>
+      </div>
+      <div class="game-tools">
+        <div class="lvl-pills" role="group" aria-label="Jump to a level">
+          <button class="lp" type="button" data-lvl="0" aria-pressed="true">Level 1 · Learn</button>
+          <button class="lp" type="button" data-lvl="1" aria-pressed="false">Level 2 · Practise</button>
+          <button class="lp" type="button" data-lvl="2" aria-pressed="false">Level 3 · Test</button>
+        </div>
+        <span style="flex:1"></span>
+        <button class="btn" id="btnSound" type="button" aria-pressed="true">🔊 Sound on</button>
+      </div>
+      <p style="color:var(--code-ink);font-size:.9rem;margin:.7rem 0 0">Controls: <span class="kbd">←</span> <span class="kbd">→</span> or <span class="kbd">A</span> <span class="kbd">D</span> to run · <span class="kbd">Space</span> to jump (hold for a higher jump) · <span class="kbd">P</span> to pause. Click the game first if the keys scroll the page.</p>
+      <div class="touch" aria-hidden="false">
+        <button class="btn" id="tLeft" type="button" aria-label="Move left">◀</button>
+        <button class="btn sun" id="tJump" type="button" aria-label="Jump">JUMP</button>
+        <button class="btn" id="tRight" type="button" aria-label="Move right">▶</button>
+      </div>
+    </div>
+    <p class="game-note"><strong>What to notice while you play:</strong> tap jump briefly for a short hop, hold it for a full jump — and you get a split-second of grace after running off a ledge. Those two forgiveness tricks are why the game feels fair, and they're numbers in a spec too. The gaps are all the same width (24 pixels at NES scale). In Level 3, one beetle walks slower than the other. When you answer the builder questions below, <em>your</em> answers set <em>your</em> numbers the same way. Stuck on a level? Use the level pills above the game to practise Level 1 again — no shame, that's play-testing.</p>
+  </div>
+</section>
+
+<!-- ============ 3 BUILDER ============ -->
+<section id="builder">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-badge">STEP 3</span><h2>The 11-question builder</h2></div>
+    <p class="sec-intro">This is the Mad Lib from the guides, made clickable. <strong>Eleven questions, plain words, no wrong answers.</strong> Pick or type an answer and move on — your spec appears in Step 4 the moment you finish, and updates live if you change your platform.</p>
+    <div class="card wiz" id="wizCard">
+      <div class="wiz-count" id="wizCount">Question 1 of 11</div>
+      <div class="wiz-progress"><div class="wiz-fill" id="wizFill"></div></div>
+      <div class="wiz-dots" id="wizDots" aria-label="Jump to a question"></div>
+      <div id="wizBody"></div>
+      <div class="wiz-nav">
+        <button class="btn" id="wizBack" type="button">← Back</button>
+        <span class="spacer"></span>
+        <button class="btn primary" id="wizNext" type="button">Next →</button>
+      </div>
+      <div class="wiz-tools">
+        <button class="btn" id="wizExample" type="button">★ Fill with Pip's example</button>
+        <button class="btn" id="wizRandom" type="button">🎲 Surprise me</button>
+        <button class="btn" id="wizClear" type="button">Clear answers</button>
+      </div>
+      <p style="color:var(--ink-soft);font-size:.9rem;margin:.7rem 0 0">Answers live only while this page is open — nothing is saved or sent anywhere. Press <span class="kbd">Enter</span> in a text box to continue. Tap a numbered dot above to jump back and change any answer; your spec updates instantly.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4 SPEC ============ -->
+<section id="spec">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-badge">STEP 4</span><h2>Your spec — with exact numbers</h2></div>
+    <p class="sec-intro">A spec is the one page a game is built from: what everything is, and <strong>exactly how fast, high, wide, and long</strong>. Feelings don't build games — numbers do. Yours appears here as you answer.</p>
+    <div id="specOut"></div>
+  </div>
+</section>
+
+<!-- ============ 5 BUILD STEPS ============ -->
+<section id="build">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-badge">STEP 5</span><h2>Build it — the steps for your platform</h2></div>
+    <p class="sec-intro" id="buildIntro">The path below follows your platform pick. The full written guides, templates, and starter files live in the repo — this is the order to use them in.</p>
+    <ol class="steps" id="stepsList"></ol>
+    <div class="card flat">
+      <h3 style="font-size:1.25rem;margin-bottom:.4rem">Get everything</h3>
+      <p style="margin:0;color:var(--ink-soft)">All the guides (NES walkthrough, SNES guide, Game Boy and Steam guides), the one-page and spec templates, the glossary, and the Pip's Leap source are in the repo: <a href="https://github.com/t3riah/make-your-first-game">github.com/t3riah/make-your-first-game</a> — currently at v0.2.0. Honest note from that release: the Pip's Leap NES ROM is built and bot-tested, but the SNES, Game Boy, and Steam paths are written guides — no game has been built from them yet, and a human play-test of Pip's Leap Level 3 in Mesen is still owed.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GLOSSARY ============ -->
+<section id="words">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-badge">WORDS</span><h2>20 words, in plain English</h2></div>
+    <p class="sec-intro">Every term the guides use, defined the way you'd explain it to a friend. Search if you're looking for one.</p>
+    <div class="gloss-tools"><input type="text" id="glossSearch" placeholder="Search the glossary… e.g. sprite" aria-label="Search the glossary" /></div>
+    <div class="gloss" id="glossGrid"></div>
+    <p id="glossNone" style="display:none;color:var(--ink-soft);font-weight:700">No word matches that — try a shorter search.</p>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section id="faq">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-badge">FAQ</span><h2>10 questions every beginner asks</h2></div>
+    <div id="faqList"></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="card flat" style="margin-bottom:1.4rem">
+      <h3 style="font-size:1.3rem;margin-bottom:.4rem">Your next 10 minutes</h3>
+      <p style="margin:0;color:var(--ink-soft)">If you haven't yet: <a href="#play">play Level 1</a> · <a href="#builder">answer the 11 questions</a> (or tap “Fill with Pip's example” in the builder) · <a href="#spec">download your spec</a> · then do <a href="#build">Step 5, step 1</a> for your platform. That's the whole path — everything else on this page is reference.</p>
+    </div>
+    <p>Make Your First Game — interactive edition. The playable Pip's Leap above is a browser recreation of the NES example game so you can feel the numbers before you build; the original ROM, guides, and templates are at <a href="https://github.com/t3riah/make-your-first-game">github.com/t3riah/make-your-first-game</a>. · <a href="#platform">Back to the top ↑</a></p>
+  </div>
+</footer>
+
+<script>
+/* ================= DATA ================= */
+var PLATFORMS = {
+  nes: {
+    name:"NES", tag:"START HERE", tagClass:"rec",
+    blurb:"The original path. The example game, the full walkthrough, and the starter all live here. Tight limits are a feature: they force a small, finishable game.",
+    tool:"cc65 + the NES starter, tested in Mesen or FCEUX", screen:"256 × 240", colors:"4 colours per sprite palette", sprites:"64 sprites on screen",
+    scale:1, unit:"NES pixels", frame:"60 frames / second",
+    detail:"<strong>Why NES first:</strong> Pip's Leap was built for it, so every number in an NES spec has a working example you just played. Build with <span class='mono'>make</span>, test in Mesen or FCEUX, and keep your game to 3 short levels — the cartridge limits do the scoping for you."
+  },
+  snes: {
+    name:"SNES", tag:"STEP UP", tagClass:"next",
+    blurb:"The closest step up from NES: same Mad Lib, same spec system, same kind of game — only the tool and the limits change. Pick this second, not first.",
+    tool:"SNES starter + an SNES emulator for testing", screen:"256 × 224", colors:"Up to 32,768 colours", sprites:"128 sprites on screen",
+    scale:1, unit:"SNES pixels", frame:"60 frames / second",
+    detail:"<strong>Why SNES second:</strong> everything you learned on NES carries over — hero, enemy, levels, spec — with more colours, bigger sprites, and more room. The v0.2.0 SNES guide, one-page template, spec template, and starter are in the repo. Honest note: no SNES game has been built from them yet."
+  },
+  gb: {
+    name:"Game Boy", tag:"SMALLEST", tagClass:"small",
+    blurb:"The tiniest screen of the four and only four shades of green-grey. A Game Boy game has to be simple — which makes it a great first finish.",
+    tool:"GBDK starter + a Game Boy emulator for testing", screen:"160 × 144", colors:"4 shades only", sprites:"40 sprites on screen",
+    scale:0.625, unit:"Game Boy pixels", frame:"60 frames / second",
+    detail:"<strong>Why Game Boy works:</strong> the screen is so small that levels shrink, art shrinks, and the whole game shrinks to something one person can finish. Speeds and gaps in your spec scale down to the smaller screen automatically."
+  },
+  steam: {
+    name:"PC · Steam", tag:"BIGGEST JUMP", tagClass:"big",
+    blurb:"A modern PC game you could one day put on Steam. A different engine and a much bigger scope — the guides cover it, but it comes after the console path, not before.",
+    tool:"A modern 2D engine (Godot) + your PC", screen:"1920 × 1080", colors:"Full colour", sprites:"No practical sprite limit",
+    scale:4, unit:"PC pixels (at 1080p)", frame:"60 frames / second",
+    detail:"<strong>Why Steam comes last:</strong> with no cartridge limits, nothing stops your first game growing too big to finish. The spec system still works — it becomes the thing that keeps the game small. Numbers below scale up to a 1080p screen."
+  }
+};
+
+var QUESTIONS = [
+  { id:"heroName", label:"What is your hero called?", help:"One short name. You can change it later — names are free.", type:"text", placeholder:"e.g. Pip", def:"Pip" },
+  { id:"heroKind", label:"What is your hero?", help:"This decides how your hero is drawn — one small character, about as tall as two coins stacked.", type:"choice", choices:[
+    {v:"small animal", b:"A small animal", s:"A frog, bird, cat, mouse…"}, {v:"kid explorer", b:"A kid explorer", s:"A child with a backpack and a mission"},
+    {v:"little robot", b:"A little robot", s:"Beeps, blinks, and bounces"}, {v:"tiny creature", b:"A tiny creature", s:"Something invented — a blob, a sprout, a spark"} ] },
+  { id:"world", label:"Where does the game happen?", help:"One place, drawn with simple shapes. Your levels are three views of this one place.", type:"choice", choices:[
+    {v:"grassy hills", b:"Grassy hills", s:"Green ground, blue sky, simple and bright"}, {v:"a forest", b:"A forest", s:"Trees, logs, and dappled clearings"},
+    {v:"rooftops at sunset", b:"Rooftops at sunset", s:"Chimneys and gaps between houses"}, {v:"a crystal cave", b:"A crystal cave", s:"Dark rock, glowing crystals"} ] },
+  { id:"goal", label:"What is your hero trying to do?", help:"The win. One sentence a player understands in five seconds.", type:"choice", choices:[
+    {v:"reach the flag at the end of each level", b:"Reach the flag", s:"Get to the end of every level — like Pip"}, {v:"collect every star and reach the door", b:"Collect every star", s:"Grab them all, then reach the door"},
+    {v:"rescue a friend waiting at the end", b:"Rescue a friend", s:"Someone is waiting in the last level"}, {v:"carry a lost egg back to its nest", b:"Return the lost egg", s:"Pick it up, don't drop it, get it home"} ] },
+  { id:"enemyName", label:"What is the enemy called?", help:"One enemy type is enough for a first game. It walks back and forth — that's the whole job.", type:"text", placeholder:"e.g. Beetle", def:"Beetle" },
+  { id:"enemyKind", label:"How does the enemy move?", help:"Pick its walking speed. In Pip's Leap the first beetle walks at speed 1 and the later one at speed 2 — slow first, faster later.", type:"choice", choices:[
+    {v:"slow patrol", b:"Slow patrol — speed 1", s:"Walks gently back and forth. Fair for Level 1."}, {v:"mixed patrol", b:"Mixed — speed 1, then 2", s:"Slow in early levels, faster later. Like Pip's Leap."},
+    {v:"brisk patrol", b:"Brisk — speed 2", s:"Fast from the start. Harder game."} ] },
+  { id:"levels", label:"How many levels?", help:"Three is the sweet spot: one to learn, one to practise, one that tests. Pip's Leap has 3.", type:"choice", choices:[
+    {v:"1", b:"1 level", s:"The smallest possible finished game"}, {v:"3", b:"3 levels", s:"Learn, practise, test — recommended"},
+    {v:"5", b:"5 levels", s:"Ambitious. Only if the first three are done"} ] },
+  { id:"hearts", label:"How many hearts does your hero get?", help:"Hearts are hits before the level restarts. Pip gets 3. More hearts = kinder game.", type:"choice", choices:[
+    {v:"1", b:"1 heart", s:"One mistake ends the level. Expert mode."}, {v:"3", b:"3 hearts", s:"Forgiving but fair — recommended"},
+    {v:"5", b:"5 hearts", s:"Very kind. Good for young players."} ] },
+  { id:"runFeel", label:"How should running feel?", help:"This sets the exact run speed in your spec.", type:"choice", choices:[
+    {v:"careful", b:"Careful", s:"Slow and precise — for tricky jumps"}, {v:"steady", b:"Steady", s:"A comfortable jog — like Pip"},
+    {v:"zippy", b:"Zippy", s:"Fast, with longer stopping distance"} ] },
+  { id:"jumpFeel", label:"How should jumping feel?", help:"This sets gravity and jump strength — the two numbers that decide every gap in your game.", type:"choice", choices:[
+    {v:"floaty", b:"Floaty", s:"Rises slow, hangs in the air, lands soft"}, {v:"classic", b:"Classic", s:"Up and down in about half a second — like Pip"},
+    {v:"snappy", b:"Snappy", s:"Short, quick hops. Tight and responsive"} ] },
+  { id:"winLine", label:"What does the game say when the player wins?", help:"The last thing your player reads. Make it yours.", type:"text", placeholder:"e.g. You did it!", def:"You did it!" }
+];
+
+var GLOSSARY = [
+  ["Sprite","One small picture that moves — your hero, an enemy, a star. On the NES a sprite is 8×8 or 8×16 pixels."],
+  ["Pixel","The smallest dot on the screen. Old consoles show so few of them that you can count them — that's the charm."],
+  ["Platform","A piece of ground your hero can stand on. The game genre 'platformer' is named after them."],
+  ["Hitbox","The invisible rectangle around a character used to decide collisions. If hitboxes touch, something happens."],
+  ["Collision","The moment the game notices two things touched — hero and ground, hero and beetle, hero and spike."],
+  ["Gravity","The number that pulls your hero down a little more every frame. It decides how jumps feel."],
+  ["Frame","One still picture of the game. At 60 frames per second, all movement is measured per frame."],
+  ["Tile","An 8×8 pixel building block. Backgrounds are made of tiles repeated, like Lego bricks."],
+  ["Palette","The small set of colours allowed at once. The NES gives each sprite a palette of just 4 colours."],
+  ["ROM","The finished game file for a console — the thing an emulator opens. Pip's Leap ships as a ROM."],
+  ["Emulator","A program that pretends to be an old console, so you can play its games on a modern computer. Mesen emulates the NES."],
+  ["Level","One stage of the game: a start, some challenges, and an end. Pip's Leap has 3."],
+  ["Spec","The one-page plan a game is built from: what everything is, with exact numbers instead of feelings."],
+  ["Enemy patrol","An enemy walking back and forth between two points. The simplest enemy behaviour there is."],
+  ["Checkpoint","A safe point the hero returns to after a mistake, instead of restarting everything."],
+  ["Game loop","The repeating cycle: read the buttons, move everything, check collisions, draw the picture — 60 times a second."],
+  ["Sprite limit","How many sprites a console can show at once: 64 on NES, 128 on SNES, 40 on Game Boy."],
+  ["Scrolling","The world moving past as the hero walks, because the level is wider than the screen."],
+  ["Play-test","A real human playing your game to find what's unfair or confusing. Bots can prove a level is possible; only a person can say it feels fair."],
+  ["Build","Turning your code and art into the finished game file — on the NES path, that's what running 'make' does."]
+];
+
+var FAQS = [
+  ["I've never coded. Is this really for me?","<strong>Yes — that's who it's written for.</strong> The builder above needs no code at all. When you do reach the build steps, the starter files carry the hard parts and the walkthrough goes one small step at a time."],
+  ["Which platform should I pick first?","<strong>NES.</strong> It's the only path with a finished example game and a full walkthrough behind it. SNES is the planned second step; Game Boy and Steam have shorter guides."],
+  ["How long does a first game take?","<strong>Weeks of spare time, not days.</strong> A 1-level game can come together in a few weekends. The 3-level scope exists because finishing small beats abandoning big."],
+  ["What do I need on my computer?","<strong>For NES: the starter files, a text editor, and Mesen or FCEUX to test.</strong> The build steps list everything in order, and it's all free."],
+  ["Why are the limits so small — 256 pixels, 4 colours?","<strong>Because limits are the teacher.</strong> With only 4 colours you can't hide behind art, so you learn the actual skills: movement, collision, level design. Those skills transfer to every bigger platform."],
+  ["What's a spec, and why do I need one?","<strong>It's the one page your whole game is built from</strong> — hero, enemy, levels, and the exact numbers for speed, jump, and gaps. Without it, every decision gets re-argued daily. Step 4 above writes yours."],
+  ["Can a game with one enemy and 3 levels be fun?","<strong>Pip's Leap is exactly that — play it above and judge.</strong> Fun comes from fair challenges placed well, not from quantity. Level 3 is harder than Level 2 with the same pieces, just arranged meaner."],
+  ["What if my game is too hard or too easy?","<strong>Change one number, test again.</strong> That's why the spec uses numbers: beetle too fast → speed 2 becomes 1. Gap unfair → 24 pixels becomes 20. Small changes, tested one at a time."],
+  ["Do I have to play-test? Can't a program check it?","<strong>Both.</strong> A bot proved Pip's Leap Level 3 can be cleared (538 frames, 2 hearts left). But the changelog still lists a human Mesen play-test as owed — a bot proves possible, a person proves fair."],
+  ["What do I do after my first game?","<strong>Move one step up, not five.</strong> NES → SNES keeps the same spec system with bigger limits. Or make a second NES game faster. Steam comes after the console path, when scope discipline is a habit."]
+];
+
+/* ================= STATE ================= */
+var state = { platform:"nes", answers:{}, q:0, finished:false, reviewing:false };
+var EXAMPLE = { heroName:"Pip", heroKind:"small animal", world:"grassy hills", goal:"reach the flag at the end of each level", enemyName:"Beetle", enemyKind:"mixed patrol", levels:"3", hearts:"3", runFeel:"steady", jumpFeel:"classic", winLine:"You did it!" };
+
+/* ================= PLATFORM PICKER ================= */
+var platGrid = document.getElementById("platGrid");
+Object.keys(PLATFORMS).forEach(function(key){
+  var p = PLATFORMS[key];
+  var b = document.createElement("button");
+  b.type="button"; b.className="plat"; b.dataset.key=key;
+  b.setAttribute("aria-pressed", key===state.platform ? "true":"false");
+  b.innerHTML = "<div class='top'><h3>"+p.name+"</h3><span class='tag "+p.tagClass+"'>"+p.tag+"</span></div>"
+    + "<p>"+p.blurb+"</p>"
+    + "<dl><dt>Tool</dt><dd>"+p.tool+"</dd><dt>Screen</dt><dd>"+p.screen+"</dd><dt>Colours</dt><dd>"+p.colors+"</dd><dt>Sprites</dt><dd>"+p.sprites+"</dd></dl>"
+    + "<div class='pick'>"+(key===state.platform?"✓ Selected — spec below uses "+p.name:"Pick "+p.name+" →")+"</div>";
+  b.addEventListener("click", function(){ selectPlatform(key); });
+  platGrid.appendChild(b);
+});
+function selectPlatform(key){
+  state.platform = key;
+  document.querySelectorAll(".plat").forEach(function(el){
+    var on = el.dataset.key===key;
+    el.setAttribute("aria-pressed", on?"true":"false");
+    el.querySelector(".pick").textContent = on ? "✓ Selected — spec below uses "+PLATFORMS[key].name : "Pick "+PLATFORMS[key].name+" →";
+  });
+  document.getElementById("barNow").innerHTML = "Platform: <b>"+PLATFORMS[key].name+"</b>";
+  document.getElementById("platDetail").innerHTML = PLATFORMS[key].detail;
+  renderSteps(); renderSpec();
+}
+document.getElementById("platDetail").innerHTML = PLATFORMS.nes.detail;
+
+/* ================= BUILD STEPS ================= */
+var STEPS = {
+  nes:[
+    ["Download the starter","Get the NES folder from the repo. It has the template, the spec template, and a starter game that already runs."],
+    ["Write your spec","Use the spec from Step 4 on this page — or fill in the repo's spec template by hand. <strong>One page, exact numbers.</strong>"],
+    ["Open the template","The one-page template is your whole game skeleton: hero, one enemy, levels, flag. Change names and numbers before you change anything else."],
+    ["Build it","In the game folder, run <code>make</code>. Out comes a ROM file — your game."],
+    ["Test in an emulator","Open the ROM in <strong>Mesen</strong> or FCEUX. Play your own Level 1 all the way through."],
+    ["Fix one number at a time","Too hard? Slow the beetle. Gap unfair? Narrow it. Change <strong>one</strong> spec number, rebuild, retest."],
+    ["Get a human play-test","Hand it to a person. A bot can prove a level is possible — only a player can tell you it feels fair."]
+  ],
+  snes:[
+    ["Download the SNES starter","Get the SNES folder added in v0.2.0: guide, one-page template, spec template, and starter."],
+    ["Reuse your spec system","Same Mad Lib, same spec — your NES answers carry over. Only the tool and the limits change."],
+    ["Scale the art","Bigger sprites and far more colours. Redraw your hero first; keep the same hitbox size so the feel survives."],
+    ["Build from the starter","Follow the SNES guide's build steps to produce the game file."],
+    ["Test in an SNES emulator","Play every level end to end. Watch for challenges that got too easy with the bigger screen."],
+    ["Fix one number at a time","Same rule as NES: <strong>one</strong> number, rebuild, retest."],
+    ["Get a human play-test","Still owed for every path — a person, not a bot, judges fairness."]
+  ],
+  gb:[
+    ["Download the Game Boy guide","The shorter Game Boy guide in the repo covers the GBDK-based path."],
+    ["Shrink your spec","Your spec on this page already scales: 160 × 144 screen, 4 shades, tighter gaps. Design for tiny."],
+    ["Draw in 4 shades","Every picture uses only four shades. If it doesn't read at 160 pixels wide, simplify it."],
+    ["Build from the starter","Follow the guide to produce the Game Boy game file."],
+    ["Test in a Game Boy emulator","Check everything is readable on the small screen — that's this platform's whole challenge."],
+    ["Fix one number at a time","Speeds and gaps are small here; change by <strong>1</strong>, not by 5."],
+    ["Get a human play-test","Ideally someone who has never seen the game. Watch silently; note where they hesitate."]
+  ],
+  steam:[
+    ["Read the Steam guide first","The shorter Steam guide explains how the spec system maps to a modern engine — read it before installing anything."],
+    ["Set up a 2D engine","The guide uses Godot, which is free. Make an empty project and get a square moving with the arrow keys."],
+    ["Enter your spec","Your numbers from Step 4, scaled to 1080p. The spec is what stops a PC game growing too big to finish."],
+    ["Build level by level","Level 1 completely — start to flag — before Level 2 exists. No exceptions."],
+    ["Export a playable build","Produce a file a friend can run without installing anything."],
+    ["Fix one number at a time","Modern engine, same discipline: <strong>one</strong> number, rebuild, retest."],
+    ["Get a human play-test","Before any store page exists. Fair and finished beats big and abandoned."]
+  ]
+};
+var STEP_TIMES = ["~10 min","~15 min","~30 min","~20 min","~20 min","Repeat","~30 min"];
+function renderSteps(){
+  var list = document.getElementById("stepsList"); list.innerHTML="";
+  STEPS[state.platform].forEach(function(s,i){
+    var li=document.createElement("li");
+    li.innerHTML="<div class='sn'>"+(i+1)+"</div><div><h3>"+s[0]+"<span class='meta'>"+(STEP_TIMES[i]||"")+"</span></h3><p>"+s[1]+"</p></div>";
+    list.appendChild(li);
+  });
+  document.getElementById("buildIntro").innerHTML = "The path below follows your platform pick — currently <strong>"+PLATFORMS[state.platform].name+"</strong>. The full written guides, templates, and starter files live in the repo; this is the order to use them in.";
+}
+renderSteps();
+
+/* ================= WIZARD ================= */
+var wizBody=document.getElementById("wizBody"), wizBack=document.getElementById("wizBack"), wizNext=document.getElementById("wizNext");
+function currentAnswer(q){ return state.answers[q.id]; }
+function shortLabel(q){ return q.label.replace(/^What is your |^What does |^How many |^How does |^How should |^Where does /,"").replace(/\?$/,""); }
+function answerText(q){
+  var a=state.answers[q.id]; if(!a) return "— not answered yet —";
+  if(q.type==="choice"){ for(var i=0;i<q.choices.length;i++){ if(q.choices[i].v===a) return q.choices[i].b; } }
+  return String(a);
+}
+function renderDots(){
+  var dots=document.getElementById("wizDots"); dots.innerHTML="";
+  QUESTIONS.forEach(function(q,i){
+    var b=document.createElement("button"); b.type="button"; b.textContent=i+1;
+    b.setAttribute("aria-label","Question "+(i+1)+": "+q.label+(state.answers[q.id]?" (answered)":""));
+    if(state.answers[q.id] && String(state.answers[q.id]).trim()) b.className="done";
+    if(!state.finished && !state.reviewing && i===state.q) b.className=(b.className?b.className+" ":"")+"cur";
+    b.addEventListener("click",function(){ state.finished=false; state.reviewing=false; state.q=i; renderWizard(); });
+    dots.appendChild(b);
+  });
+}
+function renderWizard(){
+  var total=QUESTIONS.length;
+  renderDots();
+  var bp=document.getElementById("barProg"); if(bp) bp.textContent="Spec "+answeredCount()+"/11";
+  document.getElementById("wizFill").style.width = (state.finished?100: state.reviewing? (total/(total+1))*100 : (state.q/total)*100)+"%";
+  if(state.finished){
+    document.getElementById("wizCount").textContent="All 11 answered ✓";
+    wizBody.innerHTML="<div class='done-banner'><strong>Done — your spec is written.</strong><br/>It's waiting in <a href='#spec'>Step 4</a> with exact numbers for "+PLATFORMS[state.platform].name+", and the build steps for your platform are in Step 5. Use the numbered dots above to change any answer — the spec updates instantly. When you're ready to build, download the spec from Step 4 and start at Step 5, step 1.</div>";
+    wizBack.disabled=false; wizBack.textContent="← Review answers"; wizNext.textContent="↺ Start over"; wizNext.disabled=false; return;
+  }
+  wizBack.textContent="← Back";
+  if(state.reviewing){
+    document.getElementById("wizCount").textContent="Check your answers";
+    var html="<div class='q-label'>One last look</div><p class='q-help'>Anything wrong? Tap Edit to fix it — you won't lose the rest.</p><ul class='review-list'>";
+    QUESTIONS.forEach(function(q,i){ html+="<li><b>"+shortLabel(q)+"</b><span>"+answerText(q)+"</span><button type='button' data-edit='"+i+"'>Edit</button></li>"; });
+    html+="</ul>";
+    wizBody.innerHTML=html;
+    wizBody.querySelectorAll("[data-edit]").forEach(function(btn){ btn.addEventListener("click",function(){ state.reviewing=false; state.q=parseInt(btn.dataset.edit,10); renderWizard(); }); });
+    wizBack.disabled=false; wizNext.textContent="Write my spec ✓"; wizNext.disabled=answeredCount()<total;
+    if(answeredCount()<total){ wizBody.innerHTML+="<p style='color:var(--berry);font-weight:800'>"+(total-answeredCount())+" answer(s) still missing — tap Edit on those rows, or a numbered dot above.</p>"; }
+    return;
+  }
+  var q=QUESTIONS[state.q];
+  document.getElementById("wizCount").textContent="Question "+(state.q+1)+" of "+total;
+  wizNext.textContent = state.q===total-1 ? "Check my answers →" : "Next →";
+  wizBack.disabled = state.q===0;
+  var html="<div class='q-label'>"+q.label+"</div><p class='q-help'>"+q.help+"</p>";
+  if(q.type==="text"){
+    html+="<input type='text' id='wizText' maxlength='40' placeholder='"+q.placeholder+"' value='"+(currentAnswer(q)||"").replace(/"/g,"&quot;")+"' aria-label='"+q.label+"' /><p style='color:var(--ink-soft);font-size:.88rem;margin:.45rem 0 0'>Stuck? The placeholder is a real example — typing it yourself counts.</p>";
+  } else {
+    html+="<div class='choices'>"+q.choices.map(function(c){
+      return "<button type='button' class='choice' data-v='"+c.v+"' aria-pressed='"+(currentAnswer(q)===c.v)+"'><b>"+c.b+"</b><span>"+c.s+"</span></button>";
+    }).join("")+"</div><p style='color:var(--ink-soft);font-size:.88rem;margin:.6rem 0 0'>Tip: picking an answer and pressing Next is fastest — you can change it later from the dots above.</p>";
+  }
+  wizBody.innerHTML=html;
+  if(q.type==="text"){
+    var inp=document.getElementById("wizText");
+    inp.addEventListener("input",function(){ state.answers[q.id]=inp.value; updateNext(); renderSpec(); renderDots(); var bp2=document.getElementById("barProg"); if(bp2) bp2.textContent="Spec "+answeredCount()+"/11"; });
+    inp.addEventListener("keydown",function(e){ if(e.key==="Enter"){ e.preventDefault(); if(!wizNext.disabled) wizNext.click(); } });
+  } else {
+    wizBody.querySelectorAll(".choice").forEach(function(btn){
+      btn.addEventListener("click",function(){
+        state.answers[q.id]=btn.dataset.v;
+        wizBody.querySelectorAll(".choice").forEach(function(x){x.setAttribute("aria-pressed","false");});
+        btn.setAttribute("aria-pressed","true"); updateNext(); renderSpec(); renderDots(); var bp3=document.getElementById("barProg"); if(bp3) bp3.textContent="Spec "+answeredCount()+"/11";
+      });
+    });
+  }
+  updateNext();
+}
+function updateNext(){
+  if(state.finished||state.reviewing){ return; }
+  var q=QUESTIONS[state.q], a=currentAnswer(q);
+  wizNext.disabled = !(a && String(a).trim().length>0);
+}
+wizBack.addEventListener("click",function(){
+  if(state.finished){ state.finished=false; state.reviewing=true; renderWizard(); return; }
+  if(state.reviewing){ state.reviewing=false; state.q=QUESTIONS.length-1; renderWizard(); return; }
+  if(state.q>0){ state.q--; renderWizard(); }
+});
+wizNext.addEventListener("click",function(){
+  if(state.finished){ state.answers={}; state.q=0; state.finished=false; state.reviewing=false; renderWizard(); renderSpec(); document.getElementById("builder").scrollIntoView({behavior:"smooth"}); return; }
+  if(state.reviewing){ state.reviewing=false; state.finished=true; renderWizard(); renderSpec(); document.getElementById("spec").scrollIntoView({behavior:"smooth"}); return; }
+  if(state.q<QUESTIONS.length-1){ state.q++; } else { state.reviewing=true; }
+  renderWizard(); renderSpec();
+});
+document.getElementById("wizExample").addEventListener("click",function(){ state.answers=Object.assign({},EXAMPLE); state.reviewing=true; state.finished=false; renderWizard(); renderSpec(); });
+document.getElementById("wizRandom").addEventListener("click",function(){
+  var heroes=["Nova","Bramble","Tiko","Wren","Pip","Moss"], enemies=["Beetle","Crablet","Gloom Bat","Sentry Sprout","Mud Imp"];
+  QUESTIONS.forEach(function(q){
+    if(q.id==="heroName") state.answers[q.id]=heroes[Math.floor(Math.random()*heroes.length)];
+    else if(q.id==="enemyName") state.answers[q.id]=enemies[Math.floor(Math.random()*enemies.length)];
+    else if(q.id==="winLine") state.answers[q.id]=["You did it!","Home at last!","What a leap!","You saved the day!"][Math.floor(Math.random()*4)];
+    else if(q.type==="choice") state.answers[q.id]=q.choices[Math.floor(Math.random()*q.choices.length)].v;
+  });
+  state.reviewing=true; state.finished=false; renderWizard(); renderSpec();
+});
+document.getElementById("wizClear").addEventListener("click",function(){ state.answers={}; state.q=0; state.finished=false; state.reviewing=false; renderWizard(); renderSpec(); });
+renderWizard();
+
+/* ================= SPEC ================= */
+function specNumbers(){
+  var a=state.answers, p=PLATFORMS[state.platform], s=p.scale;
+  var run = a.runFeel==="zippy"?3 : a.runFeel==="careful"?1.5 : 2;
+  var grav = a.jumpFeel==="floaty"?0.35 : a.jumpFeel==="snappy"?0.6 : 0.5;
+  var jumpV = a.jumpFeel==="floaty"?11 : a.jumpFeel==="snappy"?9.5 : 10.5;
+  var jumpH = Math.round((jumpV*jumpV)/(2*grav));
+  var enemy = a.enemyKind==="brisk patrol"?[2,2] : a.enemyKind==="slow patrol"?[1,1] : [1,2];
+  return {
+    runPx: Math.round(run*s*10)/10, grav:grav, jumpV:jumpV, jumpH: Math.round(jumpH*s),
+    gap: Math.round(24*s), spike: Math.round(16*s),
+    levelLen: Math.round(1600*s), enemy: [Math.round(enemy[0]*s*10)/10, Math.round(enemy[1]*s*10)/10],
+    hearts: a.hearts||"3", levels: a.levels||"3"
+  };
+}
+function heroName(){ return (state.answers.heroName||"").trim()||"Pip"; }
+function enemyName(){ return (state.answers.enemyName||"").trim()||"Beetle"; }
+function answeredCount(){ return QUESTIONS.filter(function(q){ var a=state.answers[q.id]; return a && String(a).trim(); }).length; }
+
+function difficultyLabel(){
+  var a=state.answers, score=0;
+  if(a.hearts==="1") score+=2; else if(a.hearts==="5") score-=1;
+  if(a.enemyKind==="brisk patrol") score+=2; else if(a.enemyKind==="slow patrol") score-=1;
+  if(a.runFeel==="zippy") score+=1; if(a.jumpFeel==="snappy") score+=1; else if(a.jumpFeel==="floaty") score-=1;
+  if(a.levels==="5") score+=1;
+  if(score>=3) return "Spicy — tight hearts, fast enemies";
+  if(score>=1) return "Medium — a fair challenge";
+  if(score<=-1) return "Gentle — kind for first-time players";
+  return "Balanced — close to Pip's Leap";
+}
+function renderSpec(){
+  var out=document.getElementById("specOut");
+  var n=answeredCount(), a=state.answers, p=PLATFORMS[state.platform], num=specNumbers();
+  if(n===0){
+    out.innerHTML="<div class='empty-note'><p><strong>Your spec will appear here — and it starts with your very first answer.</strong> Answer question 1 in the builder above (or tap “Fill with Pip's example” to see a finished spec instantly). Nothing shows here until you've actually chosen something, so what you see is always yours.</p></div>";
+    return;
+  }
+  if(n<11){
+    var missing=QUESTIONS.filter(function(q){ var v=state.answers[q.id]; return !(v&&String(v).trim()); });
+    var pct=Math.round(n/11*100);
+    out.innerHTML="<div class='card'><div class='spec-head'><h3>Your spec is "+pct+"% written</h3><span class='tag next'>"+p.name+"</span></div>"
+      +"<div class='spec-meter' role='progressbar' aria-valuenow='"+n+"' aria-valuemin='0' aria-valuemax='11' aria-label='Spec progress'><div style='width:"+pct+"%'></div></div>"
+      +"<p style='color:var(--ink-soft)'>"+n+" of 11 answers in. The numbers below only lock in once every question is answered — that's deliberate, so you never build from a half-guessed spec. Still to answer:</p>"
+      +"<div class='missing'>"+missing.map(function(q){ var idx=QUESTIONS.indexOf(q); return "<button type='button' data-goto='"+idx+"'>"+(idx+1)+". "+shortLabel(q)+"</button>"; }).join("")+"</div>"
+      +"<p style='margin:0;color:var(--ink-soft)'>Tap any pill to jump straight to that question.</p></div>";
+    out.querySelectorAll("[data-goto]").forEach(function(b){ b.addEventListener("click",function(){ state.q=parseInt(b.dataset.goto,10); state.finished=false; state.reviewing=false; renderWizard(); document.getElementById("builder").scrollIntoView({behavior:"smooth"}); }); });
+    return;
+  }
+  var rows=[
+    ["Hero", heroName()+" — "+(a.heroKind||"…"), "—"],
+    ["World", a.world||"…", "—"],
+    ["Win condition", a.goal||"…", "—"],
+    ["Levels", num.levels+" levels, each "+num.levelLen+" "+p.unit+" long", num.levelLen+" "+p.unit.split(" ")[0]],
+    ["Screen", p.screen+" · "+p.frame, p.screen],
+    ["Run speed", num.runPx+" pixels per frame ("+(a.runFeel||"steady")+")", num.runPx+" px/f"],
+    ["Gravity", num.grav+" pixels per frame² ("+(a.jumpFeel||"classic")+" jump)", num.grav+" px/f²"],
+    ["Jump strength", "Upward speed "+num.jumpV+" px/frame at take-off", num.jumpV+" px/f"],
+    ["Jump height", "About "+num.jumpH+" pixels at the top of the jump", num.jumpH+" px"],
+    ["Standard gap width", "Every floor gap is "+num.gap+" pixels — jumpable with room to spare", num.gap+" px"],
+    ["Spike width", "Each spike strip is "+num.spike+" pixels wide", num.spike+" px"],
+    ["Enemy", enemyName()+" — "+(a.enemyKind||"mixed patrol"), "speed "+num.enemy[0]+" → "+num.enemy[1]+" px/f"],
+    ["Hearts", num.hearts+" hearts per level", num.hearts],
+    ["Win message", "“"+((a.winLine||"").trim()||"You did it!")+"”", "—"]
+  ];
+  var estLevels=parseInt(num.levels,10)||3;
+  var buildWeeks = state.platform==="steam" ? (estLevels*2+4) : (estLevels+2);
+  var md = "# "+heroName()+" — Game Spec ("+p.name+")\n\n"
+    +"## The game in one line\n"+heroName()+", "+(a.heroKind||"")+", crosses "+(a.world||"")+" to "+(a.goal||"")+".\n\n"
+    +"## Hero\n- Name: "+heroName()+"\n- Kind: "+(a.heroKind||"")+"\n- Hearts per level: "+num.hearts+"\n\n"
+    +"## World & goal\n- World: "+(a.world||"")+"\n- Goal: "+(a.goal||"")+"\n- Win message: \""+((a.winLine||"").trim()||"You did it!")+"\"\n\n"
+    +"## Numbers (build exactly these)\n- Platform: "+p.name+" | Screen: "+p.screen+" | "+p.frame+"\n- Levels: "+num.levels+" × "+num.levelLen+" "+p.unit+" long\n- Run speed: "+num.runPx+" px/frame ("+(a.runFeel||"")+")\n- Gravity: "+num.grav+" px/frame² | Jump strength: "+num.jumpV+" px/frame | Jump height: ~"+num.jumpH+" px ("+(a.jumpFeel||"")+")\n- Standard gap width: "+num.gap+" px | Spike width: "+num.spike+" px\n- Enemy: "+enemyName()+" ("+(a.enemyKind||"")+") — speed "+num.enemy[0]+" px/frame early, "+num.enemy[1]+" px/frame late\n\n"
+    +"## Build order\n1. Hero runs and jumps with the numbers above.\n2. Level 1, start to finish, with the goal working.\n3. Enemy patrol + hearts.\n4. Remaining levels, easiest first.\n5. Human play-test, then fix one number at a time.\n";
+  out.innerHTML =
+    "<div class='card'>"
+    +"<div class='spec-head'><h3>"+heroName()+" — a "+(a.heroKind||"hero")+" in "+(a.world||"a new world")+"</h3><span class='tag next'>"+p.name+"</span>"
+    +"<span style='color:var(--ink-soft);font-weight:700;font-size:.9rem'>"+n+" of 11 answers in — "+(n===11?"complete":"keep going, it updates live")+"</span></div>"
+    +"<div class='stat-row'><div class='stat'><b>"+difficultyLabel().split(" — ")[0]+"</b><span>"+difficultyLabel().split(" — ")[1]+"</span></div><div class='stat'><b>~"+buildWeeks+" weekends</b><span>Rough build time at a gentle pace for "+p.name+" — finishing beats rushing.</span></div><div class='stat'><b>"+num.levels+" levels · "+num.hearts+" hearts</b><span>Scope check: this is finishable. Resist adding a second enemy until level 1 works.</span></div></div>"
+    +"<div class='table-scroll'><table><thead><tr><th>Part of the game</th><th>What you chose</th><th>The exact number</th></tr></thead><tbody>"
+    + rows.map(function(r){ return "<tr><td><strong>"+r[0]+"</strong></td><td>"+r[1]+"</td><td class='num'>"+r[2]+"</td></tr>"; }).join("")
+    +"</tbody></table></div>"
+    +"<p style='color:var(--ink-soft);font-size:.93rem'>Sanity check built in: your jump height ("+num.jumpH+" px) clears your standard gap ("+num.gap+" px wide) with room to spare at run speed "+num.runPx+" px/frame — if you change one number later, re-check the other two.</p>"
+    +"<h4 style='font-size:1.1rem;margin:.6rem 0 .5rem'>The same spec as a file — the format the repo templates use</h4>"
+    +"<pre class='spec-md'>"+md.replace(/</g,"&lt;")+"</pre>"
+    +"<div style='display:flex;gap:.6rem;flex-wrap:wrap'>"
+    +"<button class='btn primary' id='btnCopy' type='button'>Copy spec</button>"
+    +"<button class='btn sun' id='btnDl' type='button'>Download spec (.md)</button>"
+    +"<button class='btn' id='btnJson' type='button'>Copy as data (JSON)</button>"
+    +"<span id='copyMsg' style='align-self:center;font-weight:800;color:var(--grass)' role='status'></span></div>"
+    +"<p style='color:var(--ink-soft);font-size:.9rem;margin:.7rem 0 0'>Next move: download the spec, then follow Step 5 below for "+p.name+". Keep the file next to your game folder — every fix you make later starts by editing one number in it.</p>"
+    +"</div>";
+  document.getElementById("btnCopy").addEventListener("click",function(){
+    var msg=document.getElementById("copyMsg");
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(md).then(function(){ msg.textContent="Copied ✓"; },function(){ msg.textContent="Copy blocked — select the text above instead."; });
+    } else { msg.textContent="Select the text above to copy it."; }
+  });
+  document.getElementById("btnJson").addEventListener("click",function(){
+    var msg=document.getElementById("copyMsg");
+    var data=JSON.stringify({hero:heroName(),heroKind:a.heroKind,world:a.world,goal:a.goal,enemy:enemyName(),enemyKind:a.enemyKind,platform:state.platform,levels:num.levels,hearts:num.hearts,runSpeedPxPerFrame:num.runPx,gravity:num.grav,jumpVelocity:num.jumpV,jumpHeightPx:num.jumpH,gapPx:num.gap,spikePx:num.spike,levelLength:num.levelLen,winLine:(a.winLine||"").trim()},null,2);
+    if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(data).then(function(){ msg.textContent="Data copied ✓"; },function(){ msg.textContent="Copy blocked in this browser."; }); }
+    else { msg.textContent="Copy isn't available here — use Download instead."; }
+  });
+  document.getElementById("btnDl").addEventListener("click",function(){
+    var blob=new Blob([md],{type:"text/markdown"});
+    var url=URL.createObjectURL(blob);
+    var link=document.createElement("a");
+    link.href=url; link.download=heroName().toLowerCase().replace(/[^a-z0-9]+/g,"-")+"-spec.md";
+    document.body.appendChild(link); link.click(); document.body.removeChild(link);
+    setTimeout(function(){ URL.revokeObjectURL(url); },2000);
+  });
+}
+renderSpec();
+
+/* ================= GLOSSARY + FAQ ================= */
+var glossGrid=document.getElementById("glossGrid");
+GLOSSARY.forEach(function(g){
+  var d=document.createElement("div"); d.className="term"; d.dataset.term=(g[0]+" "+g[1]).toLowerCase();
+  d.innerHTML="<h3>"+g[0]+"</h3><p>"+g[1]+"</p>"; glossGrid.appendChild(d);
+});
+document.getElementById("glossSearch").addEventListener("input",function(e){
+  var q=e.target.value.toLowerCase().trim(), any=false;
+  glossGrid.querySelectorAll(".term").forEach(function(t){
+    var show=!q || t.dataset.term.indexOf(q)>-1;
+    t.style.display=show?"":"none"; if(show) any=true;
+  });
+  document.getElementById("glossNone").style.display=any?"none":"";
+});
+/* Glossary search highlight */
+var glossSearchEl=document.getElementById("glossSearch");
+var origHandler=glossSearchEl.oninput;
+glossSearchEl.addEventListener("input",function(){
+  var q=glossSearchEl.value.toLowerCase().trim();
+  glossGrid.querySelectorAll(".term").forEach(function(t){
+    var h=t.querySelector("h3"), pEl=t.querySelector("p");
+    var raw=GLOSSARY.filter(function(g){ return g[0]===h.textContent; })[0];
+    if(!raw) return;
+    if(q && t.style.display!=="none"){
+      var esc=q.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+      h.innerHTML=raw[0].replace(new RegExp("("+esc+")","ig"),"<mark>$1</mark>");
+      pEl.innerHTML=raw[1].replace(new RegExp("("+esc+")","ig"),"<mark>$1</mark>");
+    } else { h.textContent=raw[0]; pEl.textContent=raw[1]; }
+  });
+});
+/* Nav: highlight the section in view */
+(function(){
+  var links={}; document.querySelectorAll(".bar a").forEach(function(a){ links[a.getAttribute("href")]=a; });
+  if(!("IntersectionObserver" in window)) return;
+  var obs=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){ Object.keys(links).forEach(function(k){ links[k].classList.remove("active"); }); var l=links["#"+en.target.id]; if(l) l.classList.add("active"); }
+    });
+  },{rootMargin:"-40% 0px -55% 0px"});
+  document.querySelectorAll("main section[id]").forEach(function(s){ obs.observe(s); });
+})();
+
+var faqList=document.getElementById("faqList");
+FAQS.forEach(function(f){
+  var d=document.createElement("details");
+  d.innerHTML="<summary>"+f[0]+"</summary><div class='body'><p style='margin:0'>"+f[1]+"</p></div>";
+  faqList.appendChild(d);
+});
+
+/* ================= PIP'S LEAP — playable recreation ================= */
+(function(){
+  var cv=document.getElementById("game"), ctx=cv.getContext("2d");
+  var W=cv.width, H=cv.height, GROUND=56;
+  // Level data: platforms [x,y,w], spikes [x,w] on ground, beetles {x0,x1,speed}, goal x. World width 1600.
+  var LEVELS=[
+    { plats:[[0,0,420],[444,0,380],[848,0,340],[1212,0,388],[300,-92,110],[700,-92,110],[1050,-92,110]],
+      spikes:[[620,16]], beetles:[{x0:480,x1:760,sp:1}], goal:1500, name:"Level 1 — Learn" },
+    { plats:[[0,0,360],[384,0,330],[738,0,300],[1062,0,260],[1346,0,254],[220,-92,110],[600,-92,110],[950,-160,110],[1250,-92,110]],
+      spikes:[[520,16],[900,16]], beetles:[{x0:420,x1:660,sp:1},{x0:1080,x1:1280,sp:2}], goal:1500, name:"Level 2 — Practise" },
+    { plats:[[0,0,300],[324,0,300],[648,0,280],[952,0,260],[1236,0,180],[1440,0,160],[180,-92,100],[520,-92,100],[830,-160,100],[1120,-92,100],[1330,-160,100]],
+      spikes:[[24,16],[700,16],[1010,16]], beetles:[{x0:360,x1:580,sp:1},{x0:980,x1:1180,sp:2}], goal:1520, name:"Level 3 — The Test" }
+  ];
+  // plat y is offset from ground top (0 = ground, negative = floating). Ground top y:
+  var GY = H-GROUND;
+  var game={ running:false, level:0, hearts:3, won:false, over:false, paused:false, sound:true, frames:0 };
+  var player, beetles, camX, msgTimer;
+  var AC=null;
+  function beep(freq,dur,type,vol){
+    if(!game.sound) return;
+    try{
+      if(!AC) AC=new (window.AudioContext||window.webkitAudioContext)();
+      if(AC.state==="suspended") AC.resume();
+      var o=AC.createOscillator(), g=AC.createGain();
+      o.type=type||"square"; o.frequency.value=freq;
+      g.gain.setValueAtTime(vol||0.06,AC.currentTime); g.gain.exponentialRampToValueAtTime(0.001,AC.currentTime+(dur||0.09));
+      o.connect(g); g.connect(AC.destination); o.start(); o.stop(AC.currentTime+(dur||0.09));
+    }catch(e){}
+  }
+  function fmtTime(f){ var s=Math.floor(f/60); return Math.floor(s/60)+":"+("0"+(s%60)).slice(-2); }
+  function platRect(p){ return {x:p[0], y:GY+p[1]-18, w:p[2], h:18+GROUND}; } // ground plats extend down; floating thin
+  function syncPills(){ document.querySelectorAll(".lvl-pills .lp").forEach(function(b){ b.setAttribute("aria-pressed", parseInt(b.dataset.lvl,10)===game.level ? "true":"false"); }); }
+  function reset(level, keepHearts){
+    var L=LEVELS[level];
+    player={x:32,y:GY-26,w:22,h:26,vx:0,vy:0,face:1,onGround:false,invuln:0,coyote:0,jbuf:0,wasJump:false};
+    game.paused=false; document.getElementById("btnPause").textContent="⏸ Pause"; document.getElementById("btnPause").setAttribute("aria-pressed","false");
+    syncPills();
+    beetles=L.beetles.map(function(b){ return {x:b.x0,y:GY-16,w:26,h:16,x0:b.x0,x1:b.x1,sp:b.sp,dir:1}; });
+    camX=0; if(!keepHearts) game.hearts=3;
+    game.won=false; game.over=false;
+    setMsg(L.name+" — reach the flag!");
+    updateHUD();
+  }
+  function setMsg(t){ document.getElementById("gameMsg").textContent=t; }
+  function updateHUD(){
+    document.getElementById("hudLevel").textContent=(game.level+1)+" / 3";
+    var h=""; for(var i=0;i<3;i++) h+= i<game.hearts ? "♥":"♡";
+    document.getElementById("hudHearts").textContent=h;
+    document.getElementById("hudTime").textContent=fmtTime(game.frames);
+    document.getElementById("hudState").textContent = game.won?"★ YOU WIN ★": game.over?"Level failed — try again": game.paused?"Paused": game.running?"Playing":"Press Start";
+  }
+  var keys={};
+  function togglePause(){
+    if(!game.running) return;
+    game.paused=!game.paused;
+    document.getElementById("btnPause").textContent=game.paused?"▶ Resume":"⏸ Pause";
+    document.getElementById("btnPause").setAttribute("aria-pressed",game.paused?"true":"false");
+    setMsg(game.paused?"Paused — press P or Resume to keep playing.":LEVELS[game.level].name+" — reach the flag!");
+    updateHUD();
+  }
+  document.addEventListener("keydown",function(e){
+    var tag=(e.target&&e.target.tagName)||"";
+    if(tag==="INPUT"||tag==="TEXTAREA") return;
+    if((e.code==="KeyP"||e.code==="Escape") && game.running){ togglePause(); return; }
+    if(["ArrowLeft","ArrowRight","ArrowUp","Space"].indexOf(e.code)>-1 && game.running) e.preventDefault();
+    keys[e.code]=true;
+  });
+  document.addEventListener("keyup",function(e){ keys[e.code]=false; });
+  function hold(id,code){
+    var el=document.getElementById(id);
+    el.addEventListener("pointerdown",function(e){ e.preventDefault(); keys[code]=true; });
+    ["pointerup","pointerleave","pointercancel"].forEach(function(ev){ el.addEventListener(ev,function(){ keys[code]=false; }); });
+  }
+  hold("tLeft","ArrowLeft"); hold("tRight","ArrowRight"); hold("tJump","Space");
+  document.getElementById("btnStart").addEventListener("click",function(){ game.level=0; game.frames=0; game.running=true; reset(0,false); cv.focus(); beep(660,0.08); });
+  document.getElementById("btnRestart").addEventListener("click",function(){ game.running=true; reset(game.level,false); cv.focus(); });
+  document.getElementById("btnPause").addEventListener("click",function(){ togglePause(); });
+  document.getElementById("btnSound").addEventListener("click",function(){
+    game.sound=!game.sound;
+    this.textContent=game.sound?"🔊 Sound on":"🔇 Sound off";
+    this.setAttribute("aria-pressed",game.sound?"true":"false");
+    if(game.sound) beep(660,0.07);
+  });
+  document.querySelectorAll(".lvl-pills .lp").forEach(function(b){
+    b.addEventListener("click",function(){ game.level=parseInt(b.dataset.lvl,10); game.running=true; reset(game.level,false); cv.focus(); setMsg(LEVELS[game.level].name+" — practise mode. Hearts refilled."); });
+  });
+
+  function hurt(){
+    if(player.invuln>0) return;
+    game.hearts--; beep(140,0.16,"sawtooth",0.08); updateHUD();
+    if(game.hearts<=0){ game.over=true; game.running=false; setMsg("Out of hearts! Press Restart level to try again."); }
+    else { setMsg("Ouch! "+game.hearts+" heart"+(game.hearts===1?"":"s")+" left — back to the start of the level."); player.x=32; player.y=GY-26; player.vx=0; player.vy=0; camX=0; player.invuln=90; }
+    updateHUD();
+  }
+  function step(){
+    if(game.running && !game.paused){
+      game.frames++;
+      if(game.frames%30===0) updateHUD();
+      var L=LEVELS[game.level];
+      var left=keys["ArrowLeft"]||keys["KeyA"], right=keys["ArrowRight"]||keys["KeyD"], jump=keys["Space"]||keys["KeyW"]||keys["ArrowUp"];
+      player.vx = left?-3.4 : right?3.4 : 0;
+      if(player.vx) player.face = player.vx>0?1:-1;
+      // Forgiving jumps: brief coyote time after leaving a ledge + a small input buffer,
+      // and releasing jump early cuts the rise — the three tweaks that make a platformer feel fair.
+      if(player.onGround) player.coyote=7; else if(player.coyote>0) player.coyote--;
+      if(jump && !player.wasJump) player.jbuf=8; else if(player.jbuf>0) player.jbuf--;
+      player.wasJump=!!jump;
+      if(player.jbuf>0 && (player.onGround||player.coyote>0)){ player.vy=-11.2; player.onGround=false; player.coyote=0; player.jbuf=0; beep(520,0.07,"square",0.045); }
+      if(!jump && player.vy<-4.5) player.vy=-4.5;
+      player.vy+=0.55; if(player.vy>13) player.vy=13;
+      player.x+=player.vx; player.y+=player.vy;
+      if(player.x<0) player.x=0; if(player.x>1560) player.x=1560;
+      // platforms
+      player.onGround=false;
+      var plats=L.plats.map(platRect);
+      for(var i=0;i<plats.length;i++){
+        var p=plats[i];
+        var wasAbove = (player.y+player.h-player.vy) <= p.y+1;
+        if(player.x+player.w>p.x && player.x<p.x+p.w && player.y+player.h>p.y && player.y+player.h<p.y+26 && player.vy>=0 && wasAbove){
+          player.y=p.y-player.h; player.vy=0; player.onGround=true;
+        }
+      }
+      if(player.y>H+40){ hurt(); }
+      // spikes (sit on ground top)
+      if(player.invuln>0) player.invuln--;
+      for(var s=0;s<L.spikes.length;s++){
+        var sx=L.spikes[s][0], sw=L.spikes[s][1];
+        if(player.x+player.w>sx+3 && player.x<sx+sw-3 && player.y+player.h>GY-14 && player.y+player.h<=GY+2){ hurt(); break; }
+      }
+      // beetles
+      for(var b=0;b<beetles.length;b++){
+        var bt=beetles[b];
+        bt.x+=bt.sp*bt.dir; if(bt.x>bt.x1) bt.dir=-1; if(bt.x<bt.x0) bt.dir=1;
+        if(player.invuln===0 && player.x+player.w>bt.x+2 && player.x<bt.x+bt.w-2 && player.y+player.h>bt.y && player.y<bt.y+bt.h){ hurt(); }
+      }
+      // goal
+      if(player.x+player.w>L.goal && player.y+player.h>GY-90){
+        if(game.level<2){ game.level++; beep(880,0.12,"square",0.06); setTimeout(function(){beep(1174,0.14,"square",0.06);},110); reset(game.level,true); setMsg("Level cleared! "+LEVELS[game.level].name+" — time so far "+fmtTime(game.frames)+"."); }
+        else { game.won=true; game.running=false; beep(880,0.12); setTimeout(function(){beep(1174,0.16);},120); var wl=((state.answers.winLine||"").trim()||"You did it!"); setMsg("★ YOU WIN — \""+wl+"\" All 3 levels cleared in "+fmtTime(game.frames)+" with "+game.hearts+" heart"+(game.hearts===1?"":"s")+" left. That's the game your spec describes — the win line above is yours once you've answered question 11."); }
+        updateHUD();
+      }
+      camX = Math.max(0, Math.min(1600-W, player.x-W/3));
+    }
+    draw();
+    requestAnimationFrame(step);
+  }
+  function draw(){
+    var L=LEVELS[game.level];
+    // sky
+    var grad=ctx.createLinearGradient(0,0,0,H); grad.addColorStop(0,"#79b5e0"); grad.addColorStop(1,"#bfe3f7");
+    ctx.fillStyle=grad; ctx.fillRect(0,0,W,H);
+    // hills + clouds
+    ctx.fillStyle="#8fce7e"; ctx.beginPath(); ctx.arc(120-camX*0.2, GY, 150, Math.PI, 0); ctx.arc(520-camX*0.2, GY, 190, Math.PI, 0); ctx.fill();
+    ctx.fillStyle="rgba(255,255,255,.9)";
+    [[140,60],[430,38],[660,74]].forEach(function(c){ ctx.beginPath(); ctx.arc(c[0]-camX*0.3,c[1],20,0,7); ctx.arc(c[0]+22-camX*0.3,c[1]+4,15,0,7); ctx.fill(); });
+    // platforms
+    L.plats.forEach(function(pl){
+      var r=platRect(pl), x=r.x-camX; if(x+r.w<0||x>W) return;
+      ctx.fillStyle="#58a34c"; ctx.fillRect(x,r.y,r.w,10);
+      ctx.fillStyle="#8a6844"; ctx.fillRect(x,r.y+10,r.w,Math.min(r.h-10,46));
+    });
+    // spikes
+    ctx.fillStyle="#39424e";
+    L.spikes.forEach(function(sp){
+      var x=sp[0]-camX; if(x+sp[1]<0||x>W) return;
+      ctx.beginPath(); ctx.moveTo(x,GY); ctx.lineTo(x+sp[1]/2,GY-16); ctx.lineTo(x+sp[1],GY); ctx.closePath(); ctx.fill();
+    });
+    // goal flag
+    var gx=L.goal-camX;
+    ctx.fillStyle="#39424e"; ctx.fillRect(gx,GY-92,5,92);
+    ctx.fillStyle="#2b9348"; ctx.beginPath(); ctx.moveTo(gx+5,GY-92); ctx.lineTo(gx+36,GY-80); ctx.lineTo(gx+5,GY-68); ctx.closePath(); ctx.fill();
+    // beetles
+    beetles.forEach(function(bt){
+      var x=bt.x-camX; if(x+bt.w<0||x>W) return;
+      ctx.fillStyle="#7a4a21"; ctx.beginPath(); ctx.ellipse(x+13,bt.y+9,13,8,0,0,7); ctx.fill();
+      ctx.fillStyle="#4c2d12"; ctx.fillRect(x+2,bt.y+2,22,5);
+      ctx.fillStyle="#fff"; ctx.beginPath(); ctx.arc(x+(bt.dir>0?20:6),bt.y+7,3,0,7); ctx.fill();
+      ctx.fillStyle="#1b2a3a"; ctx.beginPath(); ctx.arc(x+(bt.dir>0?20:6),bt.y+7,1.4,0,7); ctx.fill();
+    });
+    // Pip
+    if(player){
+      var px=player.x-camX, py=player.y, blink=player.invuln>0 && Math.floor(player.invuln/6)%2===0;
+      if(!blink){
+        ctx.fillStyle="#f2a81d"; ctx.fillRect(px+3,py+16,7,10); ctx.fillRect(px+12,py+16,7,10); // legs
+        ctx.fillStyle="#2476c9"; ctx.fillRect(px+1,py+7,20,11); // body
+        ctx.fillStyle="#ffd9a0"; ctx.fillRect(px+2,py,18,10); // head
+        ctx.fillStyle="#d54468"; ctx.fillRect(px,py-4,22,6); // cap
+        ctx.fillStyle="#1b2a3a"; ctx.fillRect(px+(player.face>0?14:4),py+3,3,3); // eye
+      }
+    }
+    if(!game.running && !game.won && !game.over){
+      ctx.fillStyle="rgba(19,32,47,.55)"; ctx.fillRect(0,0,W,H);
+      ctx.fillStyle="#fff"; ctx.font="700 26px 'Baloo 2',sans-serif"; ctx.textAlign="center";
+      ctx.fillText("PIP'S LEAP", W/2, H/2-14);
+      ctx.font="600 16px 'Nunito',sans-serif";
+      ctx.fillText("Press Start — arrows to run, Space to jump", W/2, H/2+18);
+      ctx.textAlign="left";
+    }
+    if(game.won){
+      ctx.fillStyle="rgba(19,32,47,.45)"; ctx.fillRect(0,0,W,H);
+      ctx.fillStyle="#fff"; ctx.font="700 30px 'Baloo 2',sans-serif"; ctx.textAlign="center";
+      ctx.fillText("★ YOU WIN ★", W/2, H/2-8);
+      ctx.font="600 16px 'Nunito',sans-serif";
+      ctx.fillText("Finished in "+fmtTime(game.frames)+" — press Start to play again", W/2, H/2+24); ctx.textAlign="left";
+    }
+    if(game.paused){
+      ctx.fillStyle="rgba(19,32,47,.55)"; ctx.fillRect(0,0,W,H);
+      ctx.fillStyle="#fff"; ctx.font="700 28px 'Baloo 2',sans-serif"; ctx.textAlign="center";
+      ctx.fillText("PAUSED", W/2, H/2);
+      ctx.font="600 15px 'Nunito',sans-serif";
+      ctx.fillText("Press P or Resume to keep playing", W/2, H/2+28); ctx.textAlign="left";
+    }
+    if(game.over){
+      ctx.fillStyle="rgba(19,32,47,.5)"; ctx.fillRect(0,0,W,H);
+      ctx.fillStyle="#fff"; ctx.font="700 26px 'Baloo 2',sans-serif"; ctx.textAlign="center";
+      ctx.fillText("OUT OF HEARTS", W/2, H/2-6);
+      ctx.font="600 15px 'Nunito',sans-serif";
+      ctx.fillText("Press Restart level — every designer play-tests like this", W/2, H/2+22); ctx.textAlign="left";
+    }
+  }
+  reset(0,false); game.running=false; updateHUD();
+  requestAnimationFrame(step);
+})();
+</script>
+</body>
+</html>

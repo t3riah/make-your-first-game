@@ -6,9 +6,11 @@ You pick a platform. You are walked through the entire game, step by step, using
 ## Step 0: Play first
 Play Pip's Leap first. It is the proof. Run, jump, dodge, reach the flag. Three levels, three hearts. That is what a finished first game feels like. Then make yours.
 
+The interactive way in is `docs/index.html`, or the live site at https://t3riah.github.io/make-your-first-game/. It plays Pip's Leap in the page, walks you through the Mad Lib, and builds your spec. That page is a browser recreation, not the real NES ROM, which is in `03-pips-leap/game.nes`.
+
 ## Step 1: Pick a platform
 Start with NES. It is the smallest real set of limits, and the fastest to a working ROM.
-The next step after NES is SNES. It is the closest step up: same Mad Lib, same spec, same templates, only the tool and the limits change. See `05-snes/SNES-GUIDE.md`. After SNES, try Game Boy (`07-gameboy/GAMEBOY-GUIDE.md`), then Steam PC (`06-steam/STEAM-GUIDE.md`), which is a bigger jump to a different engine.
+The next step after NES is SNES. It is the closest step up: same Mad Lib, same spec, same templates, only the tool and the limits change. See `05-snes/SNES-GUIDE.md`. After SNES, try Game Boy (`07-gameboy/GAMEBOY-GUIDE.md`), then Genesis (`08-genesis/GENESIS-GUIDE.md`), then PlayStation 1 (`09-ps1/PS1-GUIDE.md`), then Steam PC (`06-steam/STEAM-GUIDE.md`), which is a bigger jump to a different engine.
 Later platforms plug into the same steps, only the tool, limits, and ship step change:
 NES, SNES, Game Boy, Genesis, PlayStation 1, Steam PC, fantasy consoles, then gated consoles (Switch, PlayStation 5, Xbox) only after you have a playable PC build.
 

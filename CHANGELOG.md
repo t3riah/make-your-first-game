@@ -3,6 +3,19 @@
 All notable changes to this project will be documented in this file.
 The format is based on Keep a Changelog, and this project adheres to Semantic Versioning.
 
+## [0.3.0] - 2026-11-29
+
+### Added
+- Interactive site, `docs/index.html`, exported from the interactive edition, with a `docs/.nojekyll` file. Pick a platform, play Pip's Leap in the page, fill the Mad Lib builder, and get a spec with exact numbers. Live at https://t3riah.github.io/make-your-first-game/ once GitHub Pages is on. The page is a browser recreation, not the real NES ROM, which stays in `03-pips-leap/game.nes`. The only change to the exported page is a one-line header comment saying so.
+- `08-genesis/GENESIS-GUIDE.md`: total-beginner guide, teaches as you go. Tool is SGDK 2.11 in C, no assembly needed to start. Setup for Windows, Linux, and macOS, verified live on the official SGDK pages. Authentic limits in one checklist: 68000 at 7.67 MHz, 64KB work RAM, 64KB video RAM, 320x224, 61 colors from 512, 80 sprites, 20 per line, no floating point, use fix16/fix32. Beginner traps: indexed PNGs only, divisible by 8, at most 15 colors plus transparent per palette, no float, no space in the GDK path. One-page Run and Jump template adapted for Genesis.
+- `09-ps1/PS1-GUIDE.md`: total-beginner guide, teaches as you go. Tool is PSYQo in C++ with the PSX.dev VS Code extension. Do NOT start with original Psy-Q. Setup verified live on the PSX.Dev extension page, PCSX-Redux, and DuckStation. Authentic limits in one checklist: MIPS R3000A at 33.8688 MHz, 2MB RAM, 1MB VRAM, 320x240, about 3,000 textured polygons at 60fps, no Z-buffer, no perspective correction. Beginner traps: draw far polygons first, keep polygons small, test with enhancements off, do not download a commercial BIOS. One-page Run and Jump template adapted for PlayStation 1.
+- Root README and `01-start-here/WALKTHROUGH.md` now point to `docs/index.html` as the interactive way in, and list Genesis and PlayStation 1 as full guides.
+
+### Still unproven
+- No Genesis ROM was built or tested here. The exact unproven step is: download SGDK 2.11, set `GDK`, install Java, copy `sample/basics/hello-world`, run `make`, and open `out/rom.bin` in BlastEm.
+- No PS1 build was made or tested here. The exact unproven step is: install VS Code and the PSX.Dev extension, open the panel, install the tools, create a PSYQo cube template, build it, and open the `.ps-exe` in PCSX-Redux.
+- The Mesen play test for Pip's Leap Level 3 is still owed. A bot cleared all 3 levels in v0.1.1, but no human has played it for feel yet. Pip's Leap code, physics, and Level 3 were not changed in v0.3.0. ROM md5 unchanged at 0a07520e99151ef1d4cf646809d8084d.
+
 ## [0.2.0] - 2026-11-29
 
 ### Added

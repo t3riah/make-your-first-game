@@ -6,6 +6,8 @@ Pick a platform. Get walked through the entire game, step by step, using the sam
 
 ## Start here
 
+The interactive way in: open `docs/index.html`, or the live site at https://t3riah.github.io/make-your-first-game/. Pick a platform, play Pip's Leap in the page, fill the Mad Lib builder, and get a spec with exact numbers. That page is a browser recreation, not the real NES ROM.
+
 1. Play Pip's Leap first. It is the proof. See `03-pips-leap/game.nes`, a real NES ROM. Open it in Mesen or FCEUX. Run, jump, dodge, reach the flag. Three levels, three hearts.
 2. Read `01-start-here/WALKTHROUGH.md`. Seven steps: play first, pick a platform, pick a template, fill the Mad Lib, fill the spec with exact numbers, build, playtest, ship.
 3. Read `01-start-here/NES-FIRST-SYSTEM.md`. The full system, with all 12 platforms, tools, limits, templates, and legal notes, checked live Nov 28, 2026.
@@ -48,7 +50,7 @@ Still needs a human play test in Mesen: jump feel, gap fairness, beetle timing. 
 
 See `04-platforms/PLATFORMS.md` for the one-line guide to all 12: NES, SNES, Game Boy, Genesis, PlayStation 1, Nintendo Switch, PlayStation 5 / Xbox, Steam PC, fantasy consoles, core design, art and audio, legal and publishing.
 
-NES first. SNES is the next step after NES: same system, bigger budget, see `05-snes/SNES-GUIDE.md`. Then Game Boy (`07-gameboy/GAMEBOY-GUIDE.md`), then Steam PC (`06-steam/STEAM-GUIDE.md`), where Godot 4 is simplest. Switch and PS5 / Xbox are gated: no public export, approval plus devkit plus certification first. Build and prove on PC first.
+NES first. SNES is the next step after NES: same system, bigger budget, see `05-snes/SNES-GUIDE.md`. Then Game Boy (`07-gameboy/GAMEBOY-GUIDE.md`), then Genesis (`08-genesis/GENESIS-GUIDE.md`), then PlayStation 1 (`09-ps1/PS1-GUIDE.md`), then Steam PC (`06-steam/STEAM-GUIDE.md`), where Godot 4 is simplest. Switch and PS5 / Xbox are gated: no public export, approval plus devkit plus certification first. Build and prove on PC first.
 
 New here? Start with `01-start-here/GLOSSARY.md` for the words, and `01-start-here/FAQ.md` for the questions a total beginner actually asks.
 
