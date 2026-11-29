@@ -70,9 +70,10 @@ is 36, and 36 is what ships in v1.
   left. No points in v1.
 - Beetle: 8x8, patrols left and right on one ground segment,
   turns at its patrol ends. Speed: level 1 and 2 use 1 pixel
-  per frame, level 3 uses 2. Count: level 1 has 1, level 2
-  has 2, level 3 has 2. Collision: same as a spike, 1 heart,
-  60 frames invincibility, knockback 16 left.
+  per frame; level 3 beetle 1 uses 1, beetle 2 uses 2. Count:
+  level 1 has 1, level 2 has 2, level 3 has 2. Collision:
+  same as a spike, 1 heart, 60 frames invincibility,
+  knockback 16 left.
 - Flag: 8x8, does not move, at x 232, y 192. Touching it
   while standing on the ground clears the level, restores 1
   heart up to 3, and starts the next level. Level 3 flag
@@ -109,12 +110,12 @@ Level 2: 3 gaps, 2 spikes, 2 beetles speed 1.
 - Beetles: start 84, patrol 84-120, speed 1; start 156,
   patrol 156-196, speed 1.
 
-Level 3: 4 gaps, 3 spikes, 2 beetles speed 2.
+Level 3: 4 gaps, 3 spikes, 2 beetles (speed 1 and speed 2).
 - Ground: 0-40, 64-96, 120-152, 176-208, 232-255. Gaps:
   40-64, 96-120, 152-176, 208-232.
 - Platforms: 48-96, 128-176, top y 168.
-- Spikes: x 80, 136, 192.
-- Beetles: start 124, patrol 124-148, speed 2; start 180,
+- Spikes: x 24, 80, 136.
+- Beetles: start 124, patrol 124-148, speed 1; start 180,
   patrol 180-204, speed 2.
 
 Support rule: ground and platform checks use Pip's full
@@ -155,8 +156,10 @@ this README explains what each scene means.
 
 Level 1: 2 gaps, 1 spike, 1 beetle speed 1. Level 2: 3
 gaps, 2 spikes, 2 beetles speed 1. Level 3: 4 gaps, 3
-spikes, 2 beetles speed 2. Hearts: 3, plus 1 restored per
-level cleared, capped at 3.
+spikes, 2 beetles, one speed 1 and one speed 2. Hearts: 3,
+plus 1 restored per level cleared, capped at 3. Level 3
+stays harder than level 2 overall: one more gap, one more
+spike, and one beetle at speed 2.
 
 ## Size and mapper
 
@@ -175,10 +178,42 @@ right. Press A, player leaves the ground and lands back at
 y 200. Touching a spike or beetle costs a heart. Touching
 the flag advances the level. Headless test covers boot,
 Start, Right, jump, spike hit, and flag advance on level 1,
-all passing. A scripted bot also cleared levels 1 and 2 and
-reached level 3. Level 3 was not cleared by the bot: its
-spike at x 192 followed by the gap at 208-232 needs a late
-jump, and the beetles run at speed 2. Whether that combo is
-fair or too tight still needs a desktop play test in Mesen,
-with a human deciding the timing. Jump feel, gap fairness,
-and beetle timing on all levels still need that play test.
+all passing. A scripted bot also attempts all 3 levels and
+reports whether level 3 clears; see test_game.py.
+
+Bot result, v0.1.1: the bot cleared all 3 levels in 538
+frames, finishing with 2 hearts, and lost 0 hearts in
+level 3. It lost 2 hearts in level 2 in that run, at px 152
+and then a gap fall respawning at px 16, entering level 3
+with 2 hearts after the level-clear restore. The bot also
+needed two fixes of its own before it could prove the game:
+it stopped seeing a gap 2 pixels before a segment edge
+because it checked x1 > px + 8 instead of x1 > px, and it
+walked off an edge when a gap jump was blocked by a beetle
+at the landing spot instead of waiting for the beetle to
+move. Both are fixed in test_game.py.
+
+Level 3 fairness fix, v0.1.1: the old level 3 was unfair,
+not just hard. Its spike at x 192 sat on the 176-208
+segment, 8 pixels before the 208-232 gap, with a beetle
+patrolling 180-204 at speed 2 on the same segment. To clear
+the spike you had to jump before x 184, but a full jump
+travels about 36 pixels, so you landed in the gap. The
+jump that saved you from the spike killed you in the gap.
+What changed: spike 3 moved from x 192 to x 24, on the
+first ground segment 0-40, so the 176-208 segment is now a
+clean run to the final gap, and the last jump is a plain gap
+jump. Beetle 1, patrol 124-148, slowed from speed 2 to
+speed 1, because it shared its segment with spike x 136, a
+double hazard at speed 2. What stayed: 3 spikes in level 3,
+2 beetles, all gaps 24 pixels, all ground segments and
+platforms unchanged, beetle 2 at speed 2 on patrol 180-204,
+jump physics, run speed, hearts, and flag unchanged. Level
+3 stays harder than level 2: one more gap, one more spike,
+and one beetle at speed 2.
+
+Jump feel, gap fairness, and beetle timing on all levels
+still need a desktop play test in Mesen, with a human
+deciding the timing. The headless bot only proves the
+mechanics fire and a level can be cleared, not that it
+feels fair.

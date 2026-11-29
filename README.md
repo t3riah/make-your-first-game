@@ -42,7 +42,7 @@ You are Pip, a small pebble runner. Run right, jump gaps, jump over spikes and p
 Build it: `cd 03-pips-leap && make` (cc65 2.19, NROM, 32KB PRG, 8KB CHR).
 Test it: see `03-pips-leap/README.md` and `03-pips-leap/SPEC.md`.
 Headless test passed Nov 29, 2026: boot, Start, Right 20 frames, jump, spike hit, flag advances to level 2. A bot cleared levels 1 and 2.
-Still needs a human play test in Mesen: jump feel, gap fairness, beetle timing. Level 3 was not bot-cleared: spike at 192 then gap at 208 to 232 needs a late jump, beetles at speed 2.
+Still needs a human play test in Mesen: jump feel, gap fairness, beetle timing. v0.1.1 fixed level 3 fairness (spike 3 moved from x 192 to x 24, beetle 1 slowed to speed 1) and a bot cleared all 3 levels in 538 frames with 2 hearts left. The new spike at x 24 sits 8 pixels from the level start, so a human should check whether the opening feels fair or too sudden.
 
 ## Platforms
 

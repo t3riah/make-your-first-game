@@ -33,7 +33,7 @@ You are ___ who must ___.
 ## 5. Levels
 - Level 1: 2 gaps, 1 spike, 1 beetle
 - Level 2: 3 gaps, 2 spikes, 2 beetles
-- Level 3: 4 gaps, 3 spikes, 2 beetles, faster
+- Level 3: 4 gaps, 3 spikes, 2 beetles, one speed 1, one speed 2
 
 ## 6. Controls
 D-pad: move, hold. A: jump, press. Start: start, pause, restart. B and Select: unused.
@@ -51,4 +51,4 @@ No scrolling, no text, no music, no score, no second player, no boss, no save, n
 Boot. Press Start. Press Right 20 frames, player moves right. Press A, player leaves the ground and lands. Touch a spike, lose a heart. Touch the flag, next level starts.
 
 ## Worked example: Pip's Leap
-See SPEC.md in 03-pips-leap. Pip, a small pebble runner, reaches the flag. Level 1 spike, level 1 beetle, level 3 spike at 192 then gap at 208 to 232 needs a late jump. That last combo still needs a human play test in Mesen for fairness.
+See SPEC.md in 03-pips-leap. Pip, a small pebble runner, reaches the flag. v0.1.1 fixed level 3: spike 3 moved from x 192 to x 24, beetle 1 slowed to speed 1, and a bot cleared all 3 levels in 538 frames with 2 hearts left. A human play test in Mesen is still owed for feel, including whether the spike 8 pixels from the level 3 start feels fair.

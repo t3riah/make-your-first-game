@@ -35,13 +35,13 @@ const unsigned char plat_x0[3][2] = {{80,144},{64,160},{48,128}};
 const unsigned char plat_x1[3][2] = {{128,192},{112,208},{96,176}};
 /* Spikes, 8x8, sit on ground at y 200. */
 const unsigned char spike_count[3] = {1, 2, 3};
-const unsigned char spike_x[3][3] = {{128,0,0},{104,176,0},{80,136,192}};
+const unsigned char spike_x[3][3] = {{128,0,0},{104,176,0},{24,80,136}};
 /* Beetles: start x, patrol min, patrol max, speed. */
 const unsigned char beetle_count[3] = {1, 2, 2};
 const unsigned char beetle_x[3][2] = {{208,0},{84,156},{124,180}};
 const unsigned char beetle_min[3][2] = {{200,0},{84,156},{124,180}};
 const unsigned char beetle_max[3][2] = {{240,0},{120,196},{148,204}};
-const unsigned char beetle_spd[3][2] = {{1,0},{1,1},{2,2}};
+const unsigned char beetle_spd[3][2] = {{1,0},{1,1},{1,2}};
 
 unsigned char overlap(unsigned char ax, unsigned char ay, unsigned char bx2, unsigned char by) {
   return (ax > bx2 - 8 && ax < bx2 + 8 && ay > by - 8 && ay < by + 8);

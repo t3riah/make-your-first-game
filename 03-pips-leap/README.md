@@ -42,15 +42,22 @@ Validate: python3 ../../testing/scripts/validate-rom.py game.nes
 Test: ~/workspace/nes-venv/bin/python test_game.py game.nes
 Headless 60 frames: ~/workspace/nes-venv/bin/python ../../testing/scripts/run-headless.py game.nes 60
 
-Verified Nov 29, 2026: ROM 40,976 bytes, mapper 0, 2x16KB PRG,
-1x8KB CHR, reset $8000. Headless test passed: boot (title,
-level 1, 3 hearts, player at 16,200), Start starts play,
-Right 20 frames 16 -> 56, jump apex py 174 in the first
-frames and measured full jump height 36 pixels, spike hit
-3 -> 2 hearts with knockback to x 108, flag advances to
-level 2. 60-frame headless run: framebuffer sum 209508352.
-A scripted bot also cleared levels 1 and 2 and reached
-level 3.
+Verified Nov 29, 2026, v0.1.1: ROM 40,976 bytes, mapper 0,
+2x16KB PRG, 1x8KB CHR, reset $8000, md5
+0a07520e99151ef1d4cf646809d8084d. Headless test passed:
+boot (title, level 1, 3 hearts, player at 16,200), Start
+starts play, Right 20 frames 16 -> 56, jump apex py 174 in
+the first frames and measured full jump height 36 pixels,
+spike hit 3 -> 2 hearts with knockback to x 108, flag
+advances to level 2. 60-frame headless run: framebuffer sum
+209508352. A scripted bot cleared all 3 levels in 538
+frames, finishing with 2 hearts, 0 hearts lost in level 3.
+
+Level 3 fairness fix, v0.1.1: the old spike at x 192 sat
+8 pixels before the 208-232 gap with a speed 2 beetle on
+the same segment, so the jump that cleared the spike landed
+in the gap. Spike 3 moved to x 24, beetle 1 slowed from
+speed 2 to speed 1. See SPEC.md for the full reasoning.
 
 Two bugs found and fixed by the headless test: segment ends
 of 256 wrapped to 0 in an unsigned char, so the rightmost
@@ -62,12 +69,12 @@ span, and touching a segment start counts.
 ## Still needs your play test
 
 Jump feel, gap fairness, and beetle timing on all levels
-still need a desktop play test in Mesen. Level 3 was not
-cleared by the bot: the spike at x 192 followed by the gap
-at 208-232 needs a late jump, and the beetles run at speed
-2. A human needs to decide whether that combo is fair or
-too tight. Sound is silence in v1. See SPEC.md for exact
-numbers.
+still need a desktop play test in Mesen. The headless bot
+proves level 3 can be cleared, not that it feels fair to a
+human, and the new spike at x 24 sits 8 pixels from the
+level start, so a human should check whether the opening
+feels fair or too sudden. Sound is silence in v1. See
+SPEC.md for exact numbers.
 
 ## Files
 
