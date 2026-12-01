@@ -10,7 +10,7 @@ The interactive way in is `docs/index.html`, or the live site at https://t3riah.
 
 ## Step 1: Pick a platform
 Start with NES. It is the smallest real set of limits, and the fastest to a working ROM.
-The next step after NES is SNES. It is the closest step up: same Mad Lib, same spec, same templates, only the tool and the limits change. See `05-snes/SNES-GUIDE.md`. After SNES, try Game Boy (`07-gameboy/GAMEBOY-GUIDE.md`), then Genesis (`08-genesis/GENESIS-GUIDE.md`), then PlayStation 1 (`09-ps1/PS1-GUIDE.md`), then Steam PC (`06-steam/STEAM-GUIDE.md`), which is a bigger jump to a different engine. Genesis and PlayStation 1 have built starters in v0.4.0: a Genesis ROM and a PS1 `.ps-exe`, both verified by header, neither booted in an emulator yet.
+The next step after NES is SNES. It is the closest step up: same Mad Lib, same spec, same templates, only the tool and the limits change. See `05-snes/SNES-GUIDE.md`. After SNES, try Game Boy (`07-gameboy/GAMEBOY-GUIDE.md`), then Genesis (`08-genesis/GENESIS-GUIDE.md`), then PlayStation 1 (`09-ps1/PS1-GUIDE.md`), then Steam PC (`06-steam/STEAM-GUIDE.md`), which is a bigger jump to a different engine. Genesis and PlayStation 1 have built starters in v0.4.0: a Genesis ROM and a PS1 `.ps-exe`, both boot-tested headless in v0.4.1 (BlastEm for Genesis, PCSX-Redux with OpenBIOS for PS1).
 Later platforms plug into the same steps, only the tool, limits, and ship step change:
 NES, SNES, Game Boy, Genesis, PlayStation 1, Steam PC, fantasy consoles, then gated consoles (Switch, PlayStation 5, Xbox) only after you have a playable PC build.
 

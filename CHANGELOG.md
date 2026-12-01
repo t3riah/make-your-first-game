@@ -3,6 +3,21 @@
 All notable changes to this project will be documented in this file.
 The format is based on Keep a Changelog, and this project adheres to Semantic Versioning.
 
+## [0.4.1] - 2026-12-01
+
+### Added
+- Both v0.4.0 starters now BOOT, verified headless on this machine. Genesis: `08-genesis/starter/out/rom.bin` in BlastEm 0.6.3.4-1build1 (apt), about 16 s / about 960 frames under Xvfb. Title screen renders, START enters the game, player runs right, falls in the gap and loses a heart, respawns, and a running jump clears the gap. Pixel-measured: player at (16, 176), flag at (288, 176), ground 57,600 px (full ground minus the 32 px gap). Full detail, commands, and log in `08-genesis/starter/BOOT-TEST.md`, screenshot `08-genesis/starter/boot-screenshot.png`.
+- PS1: `09-ps1/starter/first-game.ps-exe` in PCSX-Redux dev build a4f799db with its bundled OpenBIOS (524,288 bytes, md5 `77db0e3b84968c09a04f35d4fcfb097a`), no commercial BIOS used. Two boots, about 28-29 s each, log `PSYQo Application - starting`, flat-shaded cube spins on dark grey (58,58,58): two screenshots 8 s apart differ by 126,099 px (16.0% of the frame). Full detail, commands, and log in `09-ps1/starter/BOOT-TEST.md`, screenshot `09-ps1/starter/boot-screenshot.png`. DuckStation 0.1-13008 was tried first and does not boot here: it needs a BIOS image and its BIOS directory is empty; no commercial BIOS was downloaded.
+- Root README and `01-start-here/WALKTHROUGH.md` now list both starters as boot-tested.
+
+### Known issues
+- Genesis starter: falling into the gap erases exactly one 8x8 ground tile at the gap's left edge (green pixels 57,600 to 57,200). Cause is `erasePlayer()` in `src/main.c` blanking tiles once the falling player's row reaches the ground row. Visual only, boot and play are unaffected. Fix direction is in `08-genesis/starter/BOOT-TEST.md`; not fixed in v0.4.1.
+
+### Still unproven
+- Human play feel for both starters, win screen and game over for the Genesis starter (player reached x 264, 8 px short of the flag trigger at x 272), exact frame rate / frame count for the PS1 starter (timed in seconds only), audio for both (dummy driver / no sound card here), real hardware, and a DuckStation boot (blocked on a BIOS image).
+- No SNES, Game Boy, or Steam ROM was built or tested here yet. The exact unproven steps are written in each guide.
+- The Mesen play test for Pip's Leap Level 3 is still owed. A bot cleared all 3 levels in v0.1.1, but no human has played it for feel yet. Pip's Leap code, physics, and Level 3 were not changed in v0.4.1. ROM md5 unchanged at 0a07520e99151ef1d4cf646809d8084d.
+
 ## [0.4.0] - 2026-11-30
 
 ### Added

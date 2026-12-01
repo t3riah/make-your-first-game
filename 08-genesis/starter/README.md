@@ -25,6 +25,32 @@ RetroArch was installed on this machine, and none was installed for
 this build. Do the playtest checklist below in BlastEm before you
 trust the jump numbers by feel.
 
+## Boot test (Dec 1, 2026, v0.4.0)
+
+**Booted and played headless in BlastEm 0.6.3** (apt package
+`0.6.3.4-1build1`, binary `/usr/games/blastem`). Full report:
+`BOOT-TEST.md`. Screenshot: `boot-screenshot.png`.
+
+What was seen, measured from pixels: title screen (`FIRST LEAP /
+A RUN AND JUMP STARTER / PRESS START`); after START, `HEARTS 3`,
+red 16x16 player exactly at (16, 176), green ground with the 32 px
+gap, yellow 16x16 flag exactly at (288, 176). Holding Right ran the
+player into the gap, cost 1 heart (`HEARTS 2`), respawned at x 16.
+A running jump cleared the gap and landed at x 264, 8 px short of
+the flag. No crash, no blank screen, ROM md5 unchanged
+(`7d89bd62b47cbb819da3f27396947e94`), no rebuild needed.
+
+Two setup facts: BlastEm needs `SDL_AUDIODRIVER=dummy` (no audio
+device here, otherwise a fatal audio dialog blocks the boot) and a
+full user config with `gl off` (otherwise a vsync dialog blocks the
+boot; a partial config also breaks all keyboard input). One minor
+game bug found, left for v0.4.1: falling into the gap erases one
+8x8 ground tile at the gap edge (`erasePlayer()` in `main.c`).
+
+Still unproven after the boot test: human play feel, win screen
+(player stopped 8 px short of the flag), game over at 0 hearts,
+and sound (none yet by design).
+
 ## Mad Lib
 
 - Player: a red square, runs at 2 pixels per frame.

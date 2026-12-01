@@ -9,10 +9,16 @@ payload (24,576 - 2,048 header). `make` exited 0 with no errors
 or warnings in the build log. See BUILD-LOG.md for the full
 story, including the two failed toolchain attempts before it.
 
-**Still unproven: booting the `.ps-exe` in an emulator.** No
-PCSX-Redux or DuckStation was installed on this machine, and
-none was installed for this build. Do the run step below in
-PCSX-Redux before you trust the cube by sight.
+**Boot result, 2026-12-01: BOOTS, cube spins.** PCSX-Redux dev
+build a4f799db with its bundled OpenBIOS, software GPU,
+`first-game.ps-exe` via `-exe`, two runs of ~28 s each.
+Screenshot `boot-screenshot.png` shows three faces at once
+(blue, magenta, red) on grey; a second shot 8 s later shows a
+different orientation, 16.0% of pixels changed. Full details in
+BOOT-TEST.md. The exe is untouched (md5
+`597f4c12becfde7f4db0f533ac1559e5`). DuckStation was also
+installed but does not boot the exe here: it needs a BIOS image
+and none is available.
 
 ## What this is
 
@@ -123,13 +129,13 @@ If it does not build, fix the setup first; do not start game code.
 As of 2026-11-30 (v0.4.0), the toolchain and the build are
 proven here, and these are not:
 
-- No emulator was run here: no PCSX-Redux or DuckStation was
-  found on this machine, and none was installed. The cube has
-  not been seen on a screen yet.
-- The pad API, the exact nugget revision, and the jump numbers
+- The cube has now been seen spinning on a screen: PCSX-Redux
+  + OpenBIOS, Dec 1, 2026 (BOOT-TEST.md). DuckStation has not
+  booted it yet: it wants a BIOS image and none is available.
+  The pad API, the exact nugget revision, and the jump numbers
   in SPEC.md are unverified against a real run. The cube spins;
   nothing has been played yet.
 
-Next step, in one line: open `first-game.ps-exe` in PCSX-Redux
-with OpenBIOS and check the cube spins, then add pad input from
-the pad example in the nugget tree.
+Next step, in one line: the cube spins (Dec 1, 2026,
+BOOT-TEST.md); add pad input from the pad example in the nugget
+tree.
