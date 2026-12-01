@@ -4,9 +4,44 @@
 
 **The ROM boots and plays.** Title screen renders, START enters the game,
 the player runs right, falls into the gap and loses a heart, respawns,
-and a running jump clears the gap. No crash, no blank screen, no rebuild
-was needed. One minor visual bug found (see below); it is a game-code
-artifact, not a boot failure, and it is left for v0.4.1.
+and a running jump clears the gap. No crash, no blank screen. Run 12
+(Dec 1, 2026, v0.4.2) re-booted the rebuilt ROM after the ground-tile
+erase fix and verified the fix: green ground stays at 57,600 px after
+the gap fall, no tile erased.
+
+## Run 12: re-boot after the ground-tile fix (v0.4.2)
+
+- Run 12, Dec 1, 2026, about 06:35 EST. Same scripted input as run 11
+  (`run-boot12.sh`, a copy of `run-boot11.sh` writing `shot12-*.png`
+  and `blastem12.log` so the run 11 evidence is preserved):
+  Enter (START, held 1 s), Right (held 2 s), then Right + A (jump).
+  BlastEm alive about 16 s (about 960 frames), no crash, no blank
+  screen. Log SHA1 `27b7396dc73003efba2149bce771a7cabf79ded6`.
+- ROM: `out/rom.bin`, rebuilt after the fix, 131,072 bytes, md5
+  `72c6a4521c8a680ca7f941efdb876a44` (was
+  `7d89bd62b47cbb819da3f27396947e94` in v0.4.1). Header unchanged:
+  `SEGA MEGA DRIVE `, domestic name `FIRST LEAP`, reset vector
+  `0x200`, checksum field `0x7ba9` (written by SGDK's `sizebnd`;
+  see the checksum note in README.md). Build was warning-free.
+- Fix, in `src/main.c`: `erasePlayer()` no longer blanks the
+  player's 2x2 tile rect. It now restores the level tile under each
+  cell: green for ground tiles (rows 24-27, outside the gap),
+  yellow for flag tiles (36-37, 22-23), blank otherwise. No change
+  to jump physics, run speed, hearts, gap, flag, or level layout.
+- Measured from pixels, same geometry as run 11 (screen colours
+  read (255,49,49) red, (49,174,49) green, (255,206,49) yellow):
+  - **Title** (`shot12-title.png`): white text only, no red/green/
+    yellow, same as run 11.
+  - **Play** (`shot12-play.png`, also copied to
+    `boot-screenshot.png`): red player 16x16 at game (16.0, 176.8),
+    yellow flag at (288.0, 176.8), green ground 57,600 px.
+  - **Run** (`shot12-run.png`): player at game x 104.0 on the
+    ground, green ground **57,600 px** (was 57,200 in run 11: the
+    one erased tile is gone). The player fell in the gap, lost a
+    heart, respawned, and ran to x 104, exactly as in run 11.
+  - **Jump** (`shot12-jump.png`): player at game x 264.0 on the
+    ground, green ground **57,600 px**, hearts still 2. The running
+    jump still clears the gap.
 
 ## Emulator
 
@@ -125,19 +160,19 @@ virtual display after BlastEm was already killed, not a crash. The
 earlier `Fatal Error` audio dialog and the vsync dialog appear only
 without the `SDL_AUDIODRIVER=dummy` / `gl off` setup above.)
 
-## One bug found (game code, for v0.4.1, not fixed here)
+## One bug found in run 11, FIXED in run 12 (v0.4.2)
 
-After the player falls into the gap, the green pixel count drops
-from 57,600 to 57,200 screen px: exactly one 8x8 ground tile is
+After the player falls into the gap, the green pixel count dropped
+from 57,600 to 57,200 screen px: exactly one 8x8 ground tile was
 missing at the gap's left edge (visible as a small step in the
 ground in `shot11-run.png` and `shot11-jump.png`). Cause, from
-reading `src/main.c`: `erasePlayer()` fills the player's old 2x2
+reading `src/main.c`: `erasePlayer()` filled the player's old 2x2
 tile rect with blank, and once the falling player's `playerY / 8`
-reaches row 24 it erases a ground tile. Fix direction: only erase
-tiles the player itself drew (rows above the ground), or redraw the
-ground tile under the player when it falls past the ground line.
-Not fixed in this test because the task was to boot, not to change
-game code for a non-fatal visual artifact.
+reached row 24 it erased a ground tile. Fix: `erasePlayer()` now
+restores the level tile under each cell (green ground, yellow flag,
+blank otherwise) instead of blanking. Run 12 verified it: green
+stays at 57,600 px in the run and jump shots after the gap fall.
+No other game numbers changed.
 
 ## Still unproven
 
@@ -151,5 +186,6 @@ game code for a non-fatal visual artifact.
   and game over at 0 hearts was not observed either.
 - Sound: there is none yet by design, and audio was a dummy driver.
 - The checksum-field note in the README (SGDK `sizebnd` value
-  `0x80fc` vs textbook recomputation `0x3e93`) is unchanged:
-  BlastEm boots the ROM regardless.
+  `0x7ba9` on this build, `0x80fc` on the v0.4.1 build, vs textbook
+  recomputation `0x3e93`) is unchanged: BlastEm boots the ROM
+  regardless.

@@ -7,25 +7,23 @@ no sound yet.
 
 ## Build status
 
-**Built and verified on this machine, Nov 30, 2026 (v0.4.0).**
+**Built and verified on this machine, Dec 1, 2026 (v0.4.2).**
 `out/rom.bin` exists: 131,072 bytes, md5
-`7d89bd62b47cbb819da3f27396947e94`. Header check passed: first 16
-bytes read `SEGA MEGA DRIVE `, domestic name `FIRST LEAP`, reset
-vector `0x200`, size is a multiple of 131,072, and SGDK's own
-`sizebnd` tool wrote the checksum field (`0x80fc`). One open note:
+`72c6a4521c8a680ca7f941efdb876a44` (was
+`7d89bd62b47cbb819da3f27396947e94` in v0.4.1, before the erase fix).
+Header check passed: first 16 bytes read `SEGA MEGA DRIVE `,
+domestic name `FIRST LEAP`, reset vector `0x200`, size is a
+multiple of 131,072, and SGDK's own `sizebnd` tool wrote the
+checksum field (`0x7ba9` on this build). One open note:
 recomputing the checksum by the textbook Genesis rule (sum of
-16-bit words from $200) gives `0x3e93`, not `0x80fc`, and
-reverse-engineering `sizebnd`'s exact algorithm did not settle it
-in the time spent. The value in the ROM is the one SGDK's own tool
-wrote, and emulators check the `SEGA` string, not this field, so
-this is recorded, not treated as a failure.
+16-bit words from $200) gives `0x3e93`, not the `sizebnd` value,
+and reverse-engineering `sizebnd`'s exact algorithm did not settle
+it in the time spent. The value in the ROM is the one SGDK's own
+tool wrote, and emulators check the `SEGA` string, not this field,
+so this is recorded, not treated as a failure. Build was
+warning-free.
 
-**Still unproven: booting the ROM in an emulator.** No BlastEm or
-RetroArch was installed on this machine, and none was installed for
-this build. Do the playtest checklist below in BlastEm before you
-trust the jump numbers by feel.
-
-## Boot test (Dec 1, 2026, v0.4.0)
+## Boot test (Dec 1, 2026, v0.4.2, run 12)
 
 **Booted and played headless in BlastEm 0.6.3** (apt package
 `0.6.3.4-1build1`, binary `/usr/games/blastem`). Full report:
@@ -37,15 +35,21 @@ red 16x16 player exactly at (16, 176), green ground with the 32 px
 gap, yellow 16x16 flag exactly at (288, 176). Holding Right ran the
 player into the gap, cost 1 heart (`HEARTS 2`), respawned at x 16.
 A running jump cleared the gap and landed at x 264, 8 px short of
-the flag. No crash, no blank screen, ROM md5 unchanged
-(`7d89bd62b47cbb819da3f27396947e94`), no rebuild needed.
+the flag. No crash, no blank screen.
 
 Two setup facts: BlastEm needs `SDL_AUDIODRIVER=dummy` (no audio
 device here, otherwise a fatal audio dialog blocks the boot) and a
 full user config with `gl off` (otherwise a vsync dialog blocks the
-boot; a partial config also breaks all keyboard input). One minor
-game bug found, left for v0.4.1: falling into the gap erases one
-8x8 ground tile at the gap edge (`erasePlayer()` in `main.c`).
+boot; a partial config also breaks all keyboard input).
+
+**Fixed in v0.4.2:** falling into the gap used to erase one 8x8
+ground tile at the gap edge (`erasePlayer()` in `main.c` blanked
+the player's tile rect once the falling player reached ground row
+24). `erasePlayer()` now restores the level tile under each cell
+(green ground, yellow flag, blank otherwise). Run 12 verified it:
+green ground stays at 57,600 px in the run and jump shots after
+the gap fall. No change to jump physics, run speed, hearts, gap,
+flag, or level layout.
 
 Still unproven after the boot test: human play feel, win screen
 (player stopped 8 px short of the flag), game over at 0 hearts,
@@ -247,11 +251,13 @@ ls -l out/rom.bin
 
 The header check: the first 16 bytes must read `SEGA MEGA DRIVE `.
 The file should be a multiple of 131072 bytes (SGDK pads the ROM).
-Verified Nov 30, 2026: size 131,072 bytes, md5
-`7d89bd62b47cbb819da3f27396947e94`, header `SEGA MEGA DRIVE `,
+Verified Dec 1, 2026 (v0.4.2): size 131,072 bytes, md5
+`72c6a4521c8a680ca7f941efdb876a44`, header `SEGA MEGA DRIVE `,
 domestic name `FIRST LEAP`, reset vector `0x200`, checksum field
-`0x80fc` (written by SGDK's `sizebnd`; see the open note in Build
-status about the textbook recomputation giving `0x3e93`).
+`0x7ba9` (written by SGDK's `sizebnd`; see the open note in Build
+status about the textbook recomputation giving `0x3e93`). The
+v0.4.1 ROM was md5 `7d89bd62b47cbb819da3f27396947e94`, checksum
+`0x80fc`.
 
 ## Run it in BlastEm
 

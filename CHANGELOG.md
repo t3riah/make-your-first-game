@@ -3,6 +3,18 @@
 All notable changes to this project will be documented in this file.
 The format is based on Keep a Changelog, and this project adheres to Semantic Versioning.
 
+## [0.4.2] - 2026-12-01
+
+### Fixed
+- Genesis starter ground-tile erase bug: falling into the gap no longer erases one 8x8 ground tile at the gap's left edge. `erasePlayer()` in `08-genesis/starter/src/main.c` now restores the level tile under each of the player's 2x2 cells (green ground, yellow flag, blank otherwise) instead of blanking the rect. No change to jump physics, run speed, hearts, gap, flag, or level layout.
+- Rebuilt natively with the extracted SGDK 2.11 toolchain (warning-free): `out/rom.bin`, 131,072 bytes, md5 `72c6a4521c8a680ca7f941efdb876a44` (was `7d89bd62b47cbb819da3f27396947e94`), header `SEGA MEGA DRIVE `, domestic name `FIRST LEAP`, reset vector `0x200`, checksum field `0x7ba9` (written by SGDK's `sizebnd`).
+- Re-booted headless in BlastEm 0.6.3.4-1build1 (run 12, same scripted input as run 11, about 16 s / about 960 frames, no crash): title, `HEARTS 3`, player at (16, 176), flag at (288, 176), gap fall to 2 hearts and respawn to x 104, running jump clears the gap to x 264. Green ground pixels stay at 57,600 in the run and jump shots after the gap fall (was 57,200 in run 11). Full detail in `08-genesis/starter/BOOT-TEST.md`, screenshot `08-genesis/starter/boot-screenshot.png`.
+
+### Still unproven
+- Human play feel for the Genesis starter, win screen (player reached x 264, 8 px short of the flag trigger at x 272) and game over at 0 hearts, audio (none yet by design), real hardware.
+- No SNES, Game Boy, or Steam ROM built or tested here yet. The exact unproven steps are written in each guide.
+- The Mesen play test for Pip's Leap Level 3 is still owed. A bot cleared all 3 levels in v0.1.1, but no human has played it for feel yet. Pip's Leap code, physics, and Level 3 were not changed in v0.4.2. ROM md5 unchanged at 0a07520e99151ef1d4cf646809d8084d. PS1 starter and `docs/index.html` were not changed in v0.4.2.
+
 ## [0.4.1] - 2026-12-01
 
 ### Added

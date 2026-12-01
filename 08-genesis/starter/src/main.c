@@ -108,10 +108,47 @@ static void drawPlayer(void)
     oldTileY = tileY;
 }
 
+/* Erasing must restore whatever level tile was underneath the
+ * player, never blank it. The player is drawn on BG_A, the same
+ * plane as the ground and the flag, so a plain blank erase wipes
+ * level tiles: when the falling player reached ground row 24 it
+ * erased exactly one 8x8 ground tile at the gap's left edge
+ * (v0.4.1 bug). Ground is rows 24-27 outside the gap; the flag
+ * is tiles (36-37, 22-23); everything else under the player is
+ * blank. */
+static bool isGroundTile(s16 col, s16 row)
+{
+    return (row >= GROUND_Y / 8) && (row < GROUND_Y / 8 + 4) &&
+           ((col * 8 + 8 <= GAP_X) || (col * 8 >= GAP_END));
+}
+
+static bool isFlagTile(s16 col, s16 row)
+{
+    return (col >= FLAG_X / 8) && (col < FLAG_X / 8 + 2) &&
+           (row >= (GROUND_Y - PLAYER_H) / 8) &&
+           (row < (GROUND_Y - PLAYER_H) / 8 + 2);
+}
+
 static void erasePlayer(void)
 {
-    VDP_fillTileMapRect(BG_A, TILE_ATTR_FULL(0, 0, 0, 0, TILE_BLANK),
-                        oldTileX, oldTileY, 2, 2);
+    s16 dx, dy, col, row;
+    u16 tile;
+    for (dy = 0; dy < 2; dy++)
+    {
+        for (dx = 0; dx < 2; dx++)
+        {
+            col = oldTileX + dx;
+            row = oldTileY + dy;
+            if (isGroundTile(col, row))
+                tile = TILE_GREEN;
+            else if (isFlagTile(col, row))
+                tile = TILE_YELLOW;
+            else
+                tile = TILE_BLANK;
+            VDP_fillTileMapRect(BG_A, TILE_ATTR_FULL(0, 0, 0, 0, tile),
+                                col, row, 1, 1);
+        }
+    }
 }
 
 static void drawHearts(void)
