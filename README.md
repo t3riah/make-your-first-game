@@ -50,7 +50,7 @@ Still needs a human play test in Mesen: jump feel, gap fairness, beetle timing. 
 
 See `04-platforms/PLATFORMS.md` for the one-line guide to all 12: NES, SNES, Game Boy, Genesis, PlayStation 1, Nintendo Switch, PlayStation 5 / Xbox, Steam PC, fantasy consoles, core design, art and audio, legal and publishing.
 
-NES first. SNES is the next step after NES: same system, bigger budget, see `05-snes/SNES-GUIDE.md`. Then Game Boy (`07-gameboy/GAMEBOY-GUIDE.md`), then Genesis (`08-genesis/GENESIS-GUIDE.md`), then PlayStation 1 (`09-ps1/PS1-GUIDE.md`), then Steam PC (`06-steam/STEAM-GUIDE.md`), where Godot 4 is simplest. Switch and PS5 / Xbox are gated: no public export, approval plus devkit plus certification first. Build and prove on PC first.
+NES first. SNES is the next step after NES: same system, bigger budget, see `05-snes/SNES-GUIDE.md`. Then Game Boy (`07-gameboy/GAMEBOY-GUIDE.md`), then Genesis (`08-genesis/GENESIS-GUIDE.md`), then PlayStation 1 (`09-ps1/PS1-GUIDE.md`), then Steam PC (`06-steam/STEAM-GUIDE.md`), where Godot 4 is simplest. Genesis and PlayStation 1 now have built starters, not just guides: `08-genesis/starter/out/rom.bin` (131,072 bytes, built with SGDK 2.11) and `09-ps1/starter/first-game.ps-exe` (24,576 bytes, built with PSYQo). Both are verified by header; neither has been booted in an emulator yet. Switch and PS5 / Xbox are gated: no public export, approval plus devkit plus certification first. Build and prove on PC first.
 
 New here? Start with `01-start-here/GLOSSARY.md` for the words, and `01-start-here/FAQ.md` for the questions a total beginner actually asks.
 

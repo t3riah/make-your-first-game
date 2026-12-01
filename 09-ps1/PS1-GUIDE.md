@@ -105,6 +105,18 @@ Test the same things you tested on the NES: boot, Start starts play, Right moves
 
 ## What is unproven in this guide
 
-No PS1 build was made and tested here for v0.3.0. The setup steps, links, and limits above were checked live on the PSX.Dev extension page, the PCSX-Redux pages, and the DuckStation site, but the cube template was not built on this machine, and no PS1 game was built here. The exact step that is unproven is: install VS Code and the PSX.Dev extension, open the panel, install the tools, create a PSYQo cube template, build it, and open the `.ps-exe` in PCSX-Redux. Do that step first, before you trust anything else in this guide, and report back if it fails. Do not claim a PS1 build exists until that step passes.
+A PS1 build **was** made and verified here for v0.4.0 (Nov 30,
+2026): `starter/first-game.ps-exe`, 24,576 bytes, md5
+`597f4c12becfde7f4db0f533ac1559e5`, magic `PS-X EXE`, entry
+`0x80010000`, size field matching the payload. The toolchain
+was built from source on this machine (binutils 2.47, GCC
+16.2.0, libgcc, libstdc++), and `make` exited 0 with no errors
+or warnings. Full detail, including the two failed toolchain
+attempts before it, is in `starter/BUILD-LOG.md`.
+
+What is still unproven: booting that `.ps-exe` in PCSX-Redux
+and seeing the cube. No PCSX-Redux or DuckStation was installed
+on this machine. Do that step before you trust the cube by
+sight, and report back if it fails.
 
 The Mesen play test for Pip's Leap Level 3 on the NES is also still owed, and is separate from this guide.

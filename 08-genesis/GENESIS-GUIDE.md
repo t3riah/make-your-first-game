@@ -103,6 +103,32 @@ Test the same things you tested on the NES: boot, Start starts play, Right moves
 
 ## What is unproven in this guide
 
-No Genesis ROM was built and tested here for v0.3.0. The setup steps, links, and limits above were checked live on the official SGDK pages, but the sample build was not run on this machine, and no Genesis game was built here. The exact step that is unproven is: download the SGDK 2.11 release, set `GDK`, install Java, copy `sample/basics/hello-world`, run `make`, and open `out/rom.bin` in BlastEm. Do that step first, before you trust anything else in this guide, and report back if it fails. Do not claim a Genesis ROM exists until that step passes.
+A Genesis ROM **was** built and verified here for v0.4.0 (Nov 30,
+2026): `starter/out/rom.bin`, 131,072 bytes, md5
+`7d89bd62b47cbb819da3f27396947e94`, `SEGA MEGA DRIVE ` header,
+`FIRST LEAP` name, reset vector `0x200`. Full detail, including
+the exact native build command and the two starter fixes it
+needed, is in `starter/README.md`.
+
+What is still unproven: booting that ROM in BlastEm and playing
+it. No BlastEm or RetroArch was installed on this machine. Do the
+playtest in BlastEm before you trust the jump numbers by feel.
+One open note, also in the starter README: SGDK's own `sizebnd`
+wrote checksum `0x80fc`, while the textbook recomputation gives
+`0x3e93`; the value in the ROM is the one SGDK's tool wrote.
+
+Status Nov 30, 2026: Louie approved the native run in words
+("Approve both native runs"), and the extracted Doragasu toolchain
+was run natively and built the ROM. The Docker route is dead on
+this machine (the daemon only starts with
+`dockerd --iptables=false --bridge=none --storage-driver=vfs`,
+`docker pull` fails with a TLS handshake timeout through the
+egress proxy, `hldtux/docker-sgdk:v2.11` is ARM64-only, and this
+VM cannot run containers at all: `setns: operation not permitted`
+even for a trivial image). System packages do not survive a VM
+replacement; docker.io and Java must be reinstalled in any new
+session before retrying, but the extracted toolchain in
+`~/workspace/.scratch/sgdk-root/` survives, because only
+`~/workspace` persists.
 
 The Mesen play test for Pip's Leap Level 3 on the NES is also still owed, and is separate from this guide.

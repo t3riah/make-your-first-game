@@ -3,6 +3,19 @@
 All notable changes to this project will be documented in this file.
 The format is based on Keep a Changelog, and this project adheres to Semantic Versioning.
 
+## [0.4.0] - 2026-11-30
+
+### Added
+- `08-genesis/starter/`: First Leap, an original run-and-jump Genesis starter in C (SGDK 2.11), now BUILT, not just source. `out/rom.bin`, 131,072 bytes, md5 `7d89bd62b47cbb819da3f27396947e94`, header `SEGA MEGA DRIVE `, domestic name `FIRST LEAP`, reset vector `0x200`. Run 2 px/frame, jump -11 with gravity 1, 55 px jump height, one 32 px gap, 3 hearts, yellow flag at x 288. Built natively on this machine from the extracted Doragasu SGDK image, because this VM cannot run containers at all. Two starter fixes were needed: the custom ROM header moved from `src/rom_header.c` (which duplicated SGDK's boot header and failed the link) into `src/boot/rom_head.c`, and the header `notes` field is 40 characters, not 48. Full detail in `08-genesis/starter/README.md` and `08-genesis/GENESIS-GUIDE.md`.
+- `09-ps1/starter/`: a flat-shaded spinning PSYQo cube starter in C++20, now BUILT, not just source. `first-game.ps-exe`, 24,576 bytes, md5 `597f4c12becfde7f4db0f533ac1559e5`, magic `PS-X EXE`, entry `0x80010000`, size field `0x5800` matching the 22,528-byte payload. The MIPS toolchain was built from source on this machine (binutils 2.47, GCC 16.2.0, libgcc, libstdc++), after two failed attempts: GCC's tarball failed on file-ownership restore (`set -ex` aborted), and the first GCC build was killed at ~2 hours during libstdc++ configure; libstdc++ then failed on a half-configured directory missing `libtool`, fixed by deleting that directory and reconfiguring. Full detail in `09-ps1/starter/BUILD-LOG.md` and `09-ps1/PS1-GUIDE.md`.
+- Root README and `01-start-here/WALKTHROUGH.md` now list the Genesis and PlayStation 1 starters as built.
+
+### Still unproven
+- Neither the Genesis ROM nor the PS1 `.ps-exe` has been booted in an emulator. No BlastEm, RetroArch, PCSX-Redux, or DuckStation was installed on this machine. The exact unproven steps are: open `08-genesis/starter/out/rom.bin` in BlastEm, and open `09-ps1/starter/first-game.ps-exe` in PCSX-Redux with OpenBIOS.
+- One open note on the Genesis ROM: SGDK's own `sizebnd` wrote checksum `0x80fc`, while the textbook recomputation (sum of 16-bit words from $200) gives `0x3e93`. The value in the ROM is the one SGDK's tool wrote; emulators check the `SEGA` string, not this field.
+- No SNES, Game Boy, or Steam ROM was built or tested here yet. The exact unproven steps are written in each guide.
+- The Mesen play test for Pip's Leap Level 3 is still owed. A bot cleared all 3 levels in v0.1.1, but no human has played it for feel yet. Pip's Leap code, physics, and Level 3 were not changed in v0.4.0. ROM md5 unchanged at 0a07520e99151ef1d4cf646809d8084d.
+
 ## [0.3.0] - 2026-11-29
 
 ### Added
